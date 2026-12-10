@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     judge0_wait: bool = True
     judge0_timeout_seconds: int = 25
     gemini_api_key: str = ""
+    gemini_fallback_model: str = "gemini-3.5-flash-lite"
     session_secret: str = "local-development-secret-change-before-deploying"
     session_cookie_secure: bool = False
     smtp_host: str = ""
