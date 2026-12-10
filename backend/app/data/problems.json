@@ -1,0 +1,375 @@
+[
+  {
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "topic": "Arrays · Hash maps",
+    "summary": "Find the two values that add up to a target.",
+    "statement": "Given an array of integers and a target, return the indices of the two numbers whose sum equals the target. Assume exactly one solution and do not use an element twice.",
+    "starter_code": {
+      "Python 3": "def two_sum(nums, target):\n    seen = {}\n    # Find the complement before storing the current value.\n    for index, value in enumerate(nums):\n        complement = target - value\n        if complement in seen:\n            return [seen[complement], index]\n        seen[value] = index\n    return []\n\nprint(two_sum([2, 7, 11, 15], 9))",
+      "JavaScript": "function twoSum(nums, target) {\n  const seen = new Map();\n  for (let index = 0; index < nums.length; index++) {\n    const complement = target - nums[index];\n    if (seen.has(complement)) return [seen.get(complement), index];\n    seen.set(nums[index], index);\n  }\n  return [];\n}\nconsole.log(twoSum([2, 7, 11, 15], 9));",
+      "TypeScript": "function twoSum(nums: number[], target: number): number[] {\n  const seen = new Map<number, number>();\n  for (let index = 0; index < nums.length; index++) {\n    const complement = target - nums[index];\n    if (seen.has(complement)) return [seen.get(complement)!, index];\n    seen.set(nums[index], index);\n  }\n  return [];\n}\nconsole.log(twoSum([2, 7, 11, 15], 9));",
+      "Java": "import java.util.*;\nclass Main {\n  static int[] twoSum(int[] nums, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < nums.length; i++) {\n      int complement = target - nums[i];\n      if (seen.containsKey(complement)) return new int[]{seen.get(complement), i};\n      seen.put(nums[i], i);\n    }\n    return new int[]{};\n  }\n  public static void main(String[] args) {\n    System.out.println(Arrays.toString(twoSum(new int[]{2, 7, 11, 15}, 9)));\n  }\n}",
+      "C++": "#include <iostream>\n#include <unordered_map>\n#include <vector>\nusing namespace std;\nvector<int> twoSum(const vector<int>& nums, int target) {\n  unordered_map<int, int> seen;\n  for (int i = 0; i < (int)nums.size(); ++i) {\n    int complement = target - nums[i];\n    if (seen.count(complement)) return {seen[complement], i};\n    seen[nums[i]] = i;\n  }\n  return {};\n}\nint main() {\n  auto result = twoSum({2, 7, 11, 15}, 9);\n  cout << \"[\" << result[0] << \", \" << result[1] << \"]\\n\";\n}",
+      "C": "#include <stdio.h>\nint main(void) {\n  int nums[] = {2, 7, 11, 15}, target = 9;\n  for (int i = 0; i < 4; i++) {\n    for (int j = i + 1; j < 4; j++) {\n      if (nums[i] + nums[j] == target) printf(\"[%d, %d]\\n\", i, j);\n    }\n  }\n  return 0;\n}",
+      "C#": "using System;\nusing System.Collections.Generic;\nclass Program {\n  static int[] TwoSum(int[] nums, int target) {\n    var seen = new Dictionary<int, int>();\n    for (int i = 0; i < nums.Length; i++) {\n      int complement = target - nums[i];\n      if (seen.TryGetValue(complement, out int index)) return new[] { index, i };\n      seen[nums[i]] = i;\n    }\n    return Array.Empty<int>();\n  }\n  static void Main() => Console.WriteLine(string.Join(\", \", TwoSum(new[] { 2, 7, 11, 15 }, 9)));\n}",
+      "Go": "package main\nimport \"fmt\"\nfunc twoSum(nums []int, target int) []int {\n  seen := map[int]int{}\n  for i, value := range nums {\n    if index, ok := seen[target-value]; ok { return []int{index, i} }\n    seen[value] = i\n  }\n  return []int{}\n}\nfunc main() { fmt.Println(twoSum([]int{2, 7, 11, 15}, 9)) }",
+      "Rust": "use std::collections::HashMap;\nfn two_sum(nums: &[i32], target: i32) -> Vec<usize> {\n    let mut seen = HashMap::new();\n    for (i, &value) in nums.iter().enumerate() {\n        if let Some(&j) = seen.get(&(target - value)) { return vec![j, i]; }\n        seen.insert(value, i);\n    }\n    vec![]\n}\nfn main() { println!(\"{:?}\", two_sum(&[2, 7, 11, 15], 9)); }",
+      "Kotlin": "fun twoSum(nums: IntArray, target: Int): IntArray {\n  val seen = mutableMapOf<Int, Int>()\n  for (i in nums.indices) {\n    val complement = target - nums[i]\n    if (seen.containsKey(complement)) return intArrayOf(seen[complement]!!, i)\n    seen[nums[i]] = i\n  }\n  return intArrayOf()\n}\nfun main() { println(twoSum(intArrayOf(2, 7, 11, 15), 9).contentToString()) }",
+      "Swift": "func twoSum(_ nums: [Int], _ target: Int) -> [Int] {\n  var seen: [Int: Int] = [:]\n  for (i, value) in nums.enumerated() {\n    let complement = target - value\n    if let j = seen[complement] { return [j, i] }\n    seen[value] = i\n  }\n  return []\n}\nprint(twoSum([2, 7, 11, 15], 9))",
+      "Ruby": "def two_sum(nums, target)\n  seen = {}\n  nums.each_with_index do |value, index|\n    complement = target - value\n    return [seen[complement], index] if seen.key?(complement)\n    seen[value] = index\n  end\n  []\nend\nputs two_sum([2, 7, 11, 15], 9).inspect",
+      "PHP": "<?php\nfunction twoSum($nums, $target) {\n  $seen = [];\n  foreach ($nums as $i => $value) {\n    $complement = $target - $value;\n    if (isset($seen[$complement])) return [$seen[$complement], $i];\n    $seen[$value] = $i;\n  }\n  return [];\n}\nprint_r(twoSum([2, 7, 11, 15], 9));",
+      "Dart": "List<int> twoSum(List<int> nums, int target) {\n  final seen = <int, int>{};\n  for (var i = 0; i < nums.length; i++) {\n    final complement = target - nums[i];\n    if (seen.containsKey(complement)) return [seen[complement]!, i];\n    seen[nums[i]] = i;\n  }\n  return [];\n}\nvoid main() => print(twoSum([2, 7, 11, 15], 9));",
+      "SQL": "WITH nums(idx, value) AS (\n  VALUES (0, 2), (1, 7), (2, 11), (3, 15)\n)\nSELECT a.idx AS first_index, b.idx AS second_index\nFROM nums a JOIN nums b ON a.idx < b.idx\nWHERE a.value + b.value = 9;"
+    },
+    "examples": [
+      {
+        "input": "nums = [2, 7, 11, 15], target = 9",
+        "output": "[0, 1]",
+        "explanation": "nums[0] + nums[1] = 2 + 7 = 9"
+      }
+    ],
+    "constraints": [
+      "2 ≤ nums.length ≤ 10⁴",
+      "Each input has exactly one solution.",
+      "Try to solve it in O(n) time."
+    ]
+  },
+  {
+    "slug": "reverse-string",
+    "title": "Reverse a string",
+    "difficulty": "Easy",
+    "topic": "Strings · Two pointers",
+    "summary": "Reverse a sequence of characters in place.",
+    "statement": "Given a list of characters, reverse the list in place. Use constant extra memory.",
+    "starter_code": {
+      "Python 3": "def reverse_string(chars):\n    left, right = 0, len(chars) - 1\n    while left < right:\n        chars[left], chars[right] = chars[right], chars[left]\n        left += 1\n        right -= 1\n    return chars\n\nprint(reverse_string(list(\"hello\")))",
+      "JavaScript": "function reverseString(chars) {\n  let left = 0, right = chars.length - 1;\n  while (left < right) {\n    [chars[left], chars[right]] = [chars[right], chars[left]];\n    left++; right--;\n  }\n  return chars;\n}\nconsole.log(reverseString([\"h\", \"e\", \"l\", \"l\", \"o\"]));",
+      "TypeScript": "function reverseString(chars: string[]): string[] {\n  let left = 0, right = chars.length - 1;\n  while (left < right) {\n    [chars[left], chars[right]] = [chars[right], chars[left]];\n    left++; right--;\n  }\n  return chars;\n}\nconsole.log(reverseString([\"h\", \"e\", \"l\", \"l\", \"o\"]));",
+      "Java": "import java.util.Arrays;\nclass Main {\n  static char[] reverse(char[] chars) {\n    for (int left = 0, right = chars.length - 1; left < right; left++, right--) {\n      char temp = chars[left]; chars[left] = chars[right]; chars[right] = temp;\n    }\n    return chars;\n  }\n  public static void main(String[] args) { System.out.println(reverse(\"hello\".toCharArray())); }\n}",
+      "C++": "#include <algorithm>\n#include <iostream>\n#include <string>\nusing namespace std;\nint main() { string text = \"hello\"; reverse(text.begin(), text.end()); cout << text << \"\\n\"; }",
+      "C": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n  char text[] = \"hello\";\n  for (int left = 0, right = (int)strlen(text) - 1; left < right; left++, right--) {\n    char temp = text[left]; text[left] = text[right]; text[right] = temp;\n  }\n  puts(text);\n  return 0;\n}",
+      "C#": "using System;\nclass Program {\n  static void Main() {\n    char[] chars = \"hello\".ToCharArray();\n    Array.Reverse(chars);\n    Console.WriteLine(new string(chars));\n  }\n}",
+      "Go": "package main\nimport \"fmt\"\nfunc reverse(chars []rune) []rune {\n  for left, right := 0, len(chars)-1; left < right; left, right = left+1, right-1 {\n    chars[left], chars[right] = chars[right], chars[left]\n  }\n  return chars\n}\nfunc main() { fmt.Println(string(reverse([]rune(\"hello\")))) }",
+      "Rust": "fn reverse(chars: &mut [char]) {\n    let mut left = 0;\n    let mut right = chars.len();\n    while left < right { right -= 1; if left >= right { break; } chars.swap(left, right); left += 1; }\n}\nfn main() { let mut chars: Vec<char> = \"hello\".chars().collect(); reverse(&mut chars); println!(\"{}\", chars.iter().collect::<String>()); }",
+      "Kotlin": "fun reverse(chars: CharArray): CharArray {\n  var left = 0; var right = chars.lastIndex\n  while (left < right) { val t = chars[left]; chars[left] = chars[right]; chars[right] = t; left++; right-- }\n  return chars\n}\nfun main() { println(reverse(\"hello\".toCharArray())) }",
+      "Swift": "func reverse(_ chars: inout [Character]) {\n  var left = 0, right = chars.count - 1\n  while left < right { chars.swapAt(left, right); left += 1; right -= 1 }\n}\nvar chars = Array(\"hello\")\nreverse(&chars)\nprint(String(chars))",
+      "Ruby": "chars = \"hello\".chars\nleft, right = 0, chars.length - 1\nwhile left < right\n  chars[left], chars[right] = chars[right], chars[left]\n  left += 1; right -= 1\nend\nputs chars.join",
+      "PHP": "<?php\n$chars = str_split(\"hello\");\n$left = 0; $right = count($chars) - 1;\nwhile ($left < $right) {\n  [$chars[$left], $chars[$right]] = [$chars[$right], $chars[$left]];\n  $left++; $right--;\n}\necho implode(\"\", $chars), PHP_EOL;",
+      "Dart": "List<String> reverseChars(List<String> chars) {\n  var left = 0, right = chars.length - 1;\n  while (left < right) { final temp = chars[left]; chars[left] = chars[right]; chars[right] = temp; left++; right--; }\n  return chars;\n}\nvoid main() => print(reverseChars(\"hello\".split(\"\")));",
+      "SQL": "-- SQL stores strings as values; use a recursive CTE to reverse one:\nWITH RECURSIVE rev(rest, result) AS (\n  SELECT 'hello', ''\n  UNION ALL\n  SELECT substr(rest, 2), substr(rest, 1, 1) || result FROM rev WHERE rest <> ''\n)\nSELECT result FROM rev WHERE rest = '';"
+    },
+    "examples": [
+      {
+        "input": "chars = [h, e, l, l, o]",
+        "output": "[o, l, l, e, h]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ chars.length ≤ 10⁵",
+      "chars[i] is a printable ASCII character."
+    ]
+  },
+  {
+    "slug": "fizz-buzz",
+    "title": "Fizz Buzz",
+    "difficulty": "Easy",
+    "topic": "Math · Fundamentals",
+    "summary": "Practice conditions and iteration with a classic.",
+    "statement": "For each integer from 1 through n, output FizzBuzz when divisible by both 3 and 5, Fizz when divisible by 3, Buzz when divisible by 5, or the number otherwise.",
+    "starter_code": {
+      "Python 3": "def fizz_buzz(n):\n    result = []\n    for number in range(1, n + 1):\n        if number % 15 == 0: result.append(\"FizzBuzz\")\n        elif number % 3 == 0: result.append(\"Fizz\")\n        elif number % 5 == 0: result.append(\"Buzz\")\n        else: result.append(str(number))\n    return result\n\nprint(fizz_buzz(15))",
+      "JavaScript": "function fizzBuzz(n) {\n  const result = [];\n  for (let number = 1; number <= n; number++) {\n    if (number % 15 === 0) result.push(\"FizzBuzz\");\n    else if (number % 3 === 0) result.push(\"Fizz\");\n    else if (number % 5 === 0) result.push(\"Buzz\");\n    else result.push(String(number));\n  }\n  return result;\n}\nconsole.log(fizzBuzz(15));",
+      "TypeScript": "function fizzBuzz(n: number): string[] {\n  const result: string[] = [];\n  for (let number = 1; number <= n; number++) {\n    if (number % 15 === 0) result.push(\"FizzBuzz\");\n    else if (number % 3 === 0) result.push(\"Fizz\");\n    else if (number % 5 === 0) result.push(\"Buzz\");\n    else result.push(String(number));\n  }\n  return result;\n}\nconsole.log(fizzBuzz(15));",
+      "Java": "class Main {\n  static String fizzBuzz(int n) {\n    StringBuilder result = new StringBuilder();\n    for (int i = 1; i <= n; i++) {\n      if (i > 1) result.append(\", \");\n      if (i % 15 == 0) result.append(\"FizzBuzz\");\n      else if (i % 3 == 0) result.append(\"Fizz\");\n      else if (i % 5 == 0) result.append(\"Buzz\");\n      else result.append(i);\n    }\n    return result.toString();\n  }\n  public static void main(String[] args) { System.out.println(fizzBuzz(15)); }\n}",
+      "C++": "#include <iostream>\nusing namespace std;\nint main() {\n  for (int i = 1; i <= 15; ++i) {\n    if (i % 15 == 0) cout << \"FizzBuzz\";\n    else if (i % 3 == 0) cout << \"Fizz\";\n    else if (i % 5 == 0) cout << \"Buzz\";\n    else cout << i;\n    cout << (i == 15 ? \"\\n\" : \", \");\n  }\n}",
+      "C": "#include <stdio.h>\nint main(void) {\n  for (int i = 1; i <= 15; i++) {\n    if (i % 15 == 0) printf(\"FizzBuzz\");\n    else if (i % 3 == 0) printf(\"Fizz\");\n    else if (i % 5 == 0) printf(\"Buzz\");\n    else printf(\"%d\", i);\n    printf(i == 15 ? \"\\n\" : \", \");\n  }\n  return 0;\n}",
+      "C#": "using System;\nclass Program {\n  static void Main() {\n    for (int i = 1; i <= 15; i++) {\n      string value = i % 15 == 0 ? \"FizzBuzz\" : i % 3 == 0 ? \"Fizz\" : i % 5 == 0 ? \"Buzz\" : i.ToString();\n      Console.Write(value + (i == 15 ? \"\\n\" : \", \"));\n    }\n  }\n}",
+      "Go": "package main\nimport \"fmt\"\nfunc main() {\n  for i := 1; i <= 15; i++ {\n    switch { case i%15 == 0: fmt.Print(\"FizzBuzz\"); case i%3 == 0: fmt.Print(\"Fizz\"); case i%5 == 0: fmt.Print(\"Buzz\"); default: fmt.Print(i) }\n    if i < 15 { fmt.Print(\", \") } else { fmt.Println() }\n  }\n}",
+      "Rust": "fn main() {\n    let result: Vec<String> = (1..=15).map(|i| {\n        if i % 15 == 0 { \"FizzBuzz\".to_string() }\n        else if i % 3 == 0 { \"Fizz\".to_string() }\n        else if i % 5 == 0 { \"Buzz\".to_string() }\n        else { i.to_string() }\n    }).collect();\n    println!(\"{}\", result.join(\", \"));\n}",
+      "Kotlin": "fun main() {\n  val result = (1..15).map { i -> when { i % 15 == 0 -> \"FizzBuzz\"; i % 3 == 0 -> \"Fizz\"; i % 5 == 0 -> \"Buzz\"; else -> i.toString() } }\n  println(result.joinToString(\", \"))\n}",
+      "Swift": "let result = (1...15).map { number -> String in\n  if number % 15 == 0 { return \"FizzBuzz\" }\n  if number % 3 == 0 { return \"Fizz\" }\n  if number % 5 == 0 { return \"Buzz\" }\n  return String(number)\n}\nprint(result.joined(separator: \", \"))",
+      "Ruby": "result = (1..15).map do |number|\n  if number % 15 == 0 then \"FizzBuzz\"\n  elsif number % 3 == 0 then \"Fizz\"\n  elsif number % 5 == 0 then \"Buzz\"\n  else number.to_s\n  end\nend\nputs result.join(\", \")",
+      "PHP": "<?php\n$result = [];\nfor ($i = 1; $i <= 15; $i++) {\n  if ($i % 15 === 0) $result[] = \"FizzBuzz\";\n  elseif ($i % 3 === 0) $result[] = \"Fizz\";\n  elseif ($i % 5 === 0) $result[] = \"Buzz\";\n  else $result[] = (string)$i;\n}\necho implode(\", \", $result), PHP_EOL;",
+      "Dart": "void main() {\n  final result = <String>[];\n  for (var i = 1; i <= 15; i++) {\n    if (i % 15 == 0) result.add(\"FizzBuzz\");\n    else if (i % 3 == 0) result.add(\"Fizz\");\n    else if (i % 5 == 0) result.add(\"Buzz\");\n    else result.add(i.toString());\n  }\n  print(result.join(\", \"));\n}",
+      "SQL": "WITH RECURSIVE numbers(n) AS (\n  SELECT 1 UNION ALL SELECT n + 1 FROM numbers WHERE n < 15\n)\nSELECT CASE WHEN n % 15 = 0 THEN 'FizzBuzz'\n            WHEN n % 3 = 0 THEN 'Fizz'\n            WHEN n % 5 = 0 THEN 'Buzz'\n            ELSE CAST(n AS TEXT) END AS result\nFROM numbers;"
+    },
+    "examples": [
+      {
+        "input": "n = 5",
+        "output": "[\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴"
+    ]
+  },
+  {
+    "slug": "palindrome-number",
+    "title": "Palindrome number",
+    "difficulty": "Easy",
+    "topic": "Math · Strings",
+    "summary": "Check whether an integer reads the same forward and backward.",
+    "statement": "Given an integer, return true when its decimal representation reads the same in both directions. Negative numbers are not palindromes.",
+    "examples": [
+      {
+        "input": "number = 121",
+        "output": "true"
+      },
+      {
+        "input": "number = -121",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "-2³¹ ≤ number ≤ 2³¹ - 1"
+    ],
+    "starter_code": {
+      "Python 3": "def is_palindrome(number):\n    return number >= 0 and str(number) == str(number)[::-1]\n\nprint(is_palindrome(121))",
+      "JavaScript": "function isPalindrome(number) {\n  return number >= 0 && String(number) === [...String(number)].reverse().join(\"\");\n}\nconsole.log(isPalindrome(121));",
+      "TypeScript": "function isPalindrome(number: number): boolean {\n  return number >= 0 && String(number) === [...String(number)].reverse().join(\"\");\n}\nconsole.log(isPalindrome(121));",
+      "Java": "class Main {\n  static boolean isPalindrome(int number) {\n    if (number < 0) return false;\n    String value = Integer.toString(number);\n    return value.equals(new StringBuilder(value).reverse().toString());\n  }\n  public static void main(String[] args) { System.out.println(isPalindrome(121)); }\n}",
+      "C++": "#include <iostream>\n#include <string>\n#include <algorithm>\nbool isPalindrome(int number) {\n  if (number < 0) return false;\n  std::string value = std::to_string(number), reversed = value;\n  std::reverse(reversed.begin(), reversed.end());\n  return value == reversed;\n}\nint main() { std::cout << std::boolalpha << isPalindrome(121) << \"\\n\"; }",
+      "C": "#include <stdio.h>\nint isPalindrome(int number) {\n  if (number < 0) return 0;\n  int original = number, reversed = 0;\n  while (number > 0) { reversed = reversed * 10 + number % 10; number /= 10; }\n  return original == reversed;\n}\nint main(void) { printf(\"%s\\n\", isPalindrome(121) ? \"true\" : \"false\"); return 0; }",
+      "C#": "using System;\nclass Program {\n  static bool IsPalindrome(int number) {\n    if (number < 0) return false;\n    var value = number.ToString().ToCharArray(); Array.Reverse(value);\n    return number.ToString() == new string(value);\n  }\n  static void Main() => Console.WriteLine(IsPalindrome(121));\n}",
+      "Go": "package main\nimport (\"fmt\"; \"strconv\"; \"strings\")\nfunc isPalindrome(number int) bool {\n  if number < 0 { return false }; value := strconv.Itoa(number); reversed := []rune(value)\n  for left, right := 0, len(reversed)-1; left < right; left, right = left+1, right-1 { reversed[left], reversed[right] = reversed[right], reversed[left] }\n  return value == strings.TrimSpace(string(reversed))\n}\nfunc main() { fmt.Println(isPalindrome(121)) }",
+      "Rust": "fn is_palindrome(number: i32) -> bool {\n    number >= 0 && number.to_string().chars().eq(number.to_string().chars().rev())\n}\nfn main() { println!(\"{}\", is_palindrome(121)); }",
+      "Kotlin": "fun isPalindrome(number: Int): Boolean = number >= 0 && number.toString() == number.toString().reversed()\nfun main() { println(isPalindrome(121)) }",
+      "Swift": "func isPalindrome(_ number: Int) -> Bool {\n  number >= 0 && String(number) == String(String(number).reversed())\n}\nprint(isPalindrome(121))",
+      "Ruby": "def palindrome?(number)\n  number >= 0 && number.to_s == number.to_s.reverse\nend\nputs palindrome?(121)",
+      "PHP": "<?php\nfunction isPalindrome(int $number): bool { return $number >= 0 && (string)$number === strrev((string)$number); }\nvar_export(isPalindrome(121)); echo PHP_EOL;",
+      "Dart": "bool isPalindrome(int number) => number >= 0 && number.toString() == number.toString().split(\"\").reversed.join();\nvoid main() => print(isPalindrome(121));",
+      "SQL": "WITH RECURSIVE digits(n, rest, reversed) AS (SELECT 121, 121, '' UNION ALL SELECT n, rest / 10, reversed || CAST(rest % 10 AS TEXT) FROM digits WHERE rest > 0) SELECT n >= 0 AND CAST(n AS TEXT) = reversed AS is_palindrome FROM digits WHERE rest = 0;"
+    }
+  },
+  {
+    "slug": "binary-search",
+    "title": "Binary search",
+    "difficulty": "Easy",
+    "topic": "Arrays · Searching",
+    "summary": "Find a target in sorted data in logarithmic time.",
+    "statement": "Given a sorted array of distinct integers and a target, return the target's index. Return -1 when it is not present. Aim for O(log n) time.",
+    "examples": [
+      {
+        "input": "values = [1, 3, 5, 7, 9], target = 7",
+        "output": "3"
+      },
+      {
+        "input": "values = [1, 3, 5], target = 2",
+        "output": "-1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ values.length ≤ 10⁵",
+      "values is sorted in ascending order."
+    ],
+    "starter_code": {
+      "Python 3": "def binary_search(values, target):\n    left, right = 0, len(values) - 1\n    while left <= right:\n        middle = (left + right) // 2\n        if values[middle] == target: return middle\n        if values[middle] < target: left = middle + 1\n        else: right = middle - 1\n    return -1\n\nprint(binary_search([1, 3, 5, 7, 9], 7))",
+      "JavaScript": "function binarySearch(values, target) {\n  let left = 0, right = values.length - 1;\n  while (left <= right) { const middle = Math.floor((left + right) / 2); if (values[middle] === target) return middle; if (values[middle] < target) left = middle + 1; else right = middle - 1; }\n  return -1;\n}\nconsole.log(binarySearch([1, 3, 5, 7, 9], 7));",
+      "TypeScript": "function binarySearch(values: number[], target: number): number {\n  let left = 0, right = values.length - 1;\n  while (left <= right) { const middle = Math.floor((left + right) / 2); if (values[middle] === target) return middle; if (values[middle] < target) left = middle + 1; else right = middle - 1; }\n  return -1;\n}\nconsole.log(binarySearch([1, 3, 5, 7, 9], 7));",
+      "Java": "class Main {\n  static int binarySearch(int[] values, int target) {\n    int left = 0, right = values.length - 1;\n    while (left <= right) { int mid = left + (right - left) / 2; if (values[mid] == target) return mid; if (values[mid] < target) left = mid + 1; else right = mid - 1; }\n    return -1;\n  }\n  public static void main(String[] args) { System.out.println(binarySearch(new int[]{1,3,5,7,9}, 7)); }\n}",
+      "C++": "#include <iostream>\n#include <vector>\nint binarySearch(const std::vector<int>& values, int target) {\n  int left = 0, right = (int)values.size() - 1;\n  while (left <= right) { int mid = left + (right - left) / 2; if (values[mid] == target) return mid; if (values[mid] < target) left = mid + 1; else right = mid - 1; }\n  return -1;\n}\nint main() { std::cout << binarySearch({1,3,5,7,9}, 7) << \"\\n\"; }",
+      "C": "#include <stdio.h>\nint binarySearch(int values[], int size, int target) {\n  int left = 0, right = size - 1;\n  while (left <= right) { int mid = left + (right - left) / 2; if (values[mid] == target) return mid; if (values[mid] < target) left = mid + 1; else right = mid - 1; }\n  return -1;\n}\nint main(void) { int values[] = {1,3,5,7,9}; printf(\"%d\\n\", binarySearch(values, 5, 7)); return 0; }",
+      "C#": "using System;\nclass Program {\n  static int BinarySearch(int[] values, int target) { int left = 0, right = values.Length - 1; while (left <= right) { int mid = left + (right-left)/2; if (values[mid] == target) return mid; if (values[mid] < target) left = mid+1; else right = mid-1; } return -1; }\n  static void Main() => Console.WriteLine(BinarySearch(new[] {1,3,5,7,9}, 7));\n}",
+      "Go": "package main\nimport \"fmt\"\nfunc binarySearch(values []int, target int) int {\n  left, right := 0, len(values)-1; for left <= right { mid := left+(right-left)/2; if values[mid] == target { return mid }; if values[mid] < target { left = mid+1 } else { right = mid-1 } }; return -1\n}\nfunc main() { fmt.Println(binarySearch([]int{1,3,5,7,9}, 7)) }",
+      "Rust": "fn binary_search(values: &[i32], target: i32) -> i32 {\n    let (mut left, mut right) = (0_i32, values.len() as i32 - 1);\n    while left <= right { let mid = left + (right-left)/2; if values[mid as usize] == target { return mid; } if values[mid as usize] < target { left = mid+1; } else { right = mid-1; } } -1\n}\nfn main() { println!(\"{}\", binary_search(&[1,3,5,7,9], 7)); }",
+      "Kotlin": "fun binarySearch(values: IntArray, target: Int): Int { var left = 0; var right = values.lastIndex; while (left <= right) { val mid = left + (right-left)/2; if (values[mid] == target) return mid; if (values[mid] < target) left = mid+1 else right = mid-1 }; return -1 }\nfun main() { println(binarySearch(intArrayOf(1,3,5,7,9), 7)) }",
+      "Swift": "func binarySearch(_ values: [Int], _ target: Int) -> Int {\n  var left = 0, right = values.count - 1\n  while left <= right { let mid = left + (right-left)/2; if values[mid] == target { return mid }; if values[mid] < target { left = mid+1 } else { right = mid-1 } }\n  return -1\n}\nprint(binarySearch([1,3,5,7,9], 7))",
+      "Ruby": "def binary_search(values, target)\n  left, right = 0, values.length - 1\n  while left <= right\n    mid = left + (right-left)/2; return mid if values[mid] == target\n    values[mid] < target ? left = mid+1 : right = mid-1\n  end\n  -1\nend\nputs binary_search([1,3,5,7,9], 7)",
+      "PHP": "<?php\nfunction binarySearch(array $values, int $target): int { $left=0; $right=count($values)-1; while($left <= $right) { $mid=$left+intdiv($right-$left,2); if($values[$mid]===$target) return $mid; if($values[$mid]<$target) $left=$mid+1; else $right=$mid-1; } return -1; }\necho binarySearch([1,3,5,7,9], 7), PHP_EOL;",
+      "Dart": "int binarySearch(List<int> values, int target) { var left=0, right=values.length-1; while(left<=right) { final mid=left+(right-left)~/2; if(values[mid]==target) return mid; if(values[mid]<target) left=mid+1; else right=mid-1; } return -1; }\nvoid main() => print(binarySearch([1,3,5,7,9], 7));",
+      "SQL": "WITH RECURSIVE values_list(idx, value) AS (VALUES (0,1),(1,3),(2,5),(3,7),(4,9)) SELECT idx FROM values_list WHERE value = 7;"
+    }
+  },
+  {
+    "slug": "maximum-subarray",
+    "title": "Maximum subarray",
+    "difficulty": "Medium",
+    "topic": "Arrays · Dynamic programming",
+    "summary": "Find the largest sum among all contiguous slices.",
+    "statement": "Given an integer array, return the largest sum of any non-empty contiguous subarray.",
+    "examples": [
+      {
+        "input": "[-2, 1, -3, 4, -1, 2, 1, -5, 4]",
+        "output": "6",
+        "explanation": "The slice [4, -1, 2, 1] has the largest sum."
+      }
+    ],
+    "constraints": [
+      "1 ≤ values.length ≤ 10⁵",
+      "-10⁴ ≤ values[i] ≤ 10⁴"
+    ],
+    "starter_code": {
+      "Python 3": "def max_subarray(values):\n    best = current = values[0]\n    for value in values[1:]:\n        current = max(value, current + value)\n        best = max(best, current)\n    return best\n\nprint(max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]))",
+      "JavaScript": "function maxSubarray(values) {\n  let best = values[0], current = values[0];\n  for (const value of values.slice(1)) { current = Math.max(value, current + value); best = Math.max(best, current); }\n  return best;\n}\nconsole.log(maxSubarray([-2,1,-3,4,-1,2,1,-5,4]));",
+      "TypeScript": "function maxSubarray(values: number[]): number {\n  let best = values[0], current = values[0];\n  for (const value of values.slice(1)) { current = Math.max(value, current + value); best = Math.max(best, current); }\n  return best;\n}\nconsole.log(maxSubarray([-2,1,-3,4,-1,2,1,-5,4]));",
+      "Java": "class Main {\n  static int maxSubarray(int[] values) { int best=values[0], current=values[0]; for(int i=1;i<values.length;i++){ current=Math.max(values[i],current+values[i]); best=Math.max(best,current); } return best; }\n  public static void main(String[] args) { System.out.println(maxSubarray(new int[]{-2,1,-3,4,-1,2,1,-5,4})); }\n}",
+      "C++": "#include <algorithm>\n#include <iostream>\n#include <vector>\nint maxSubarray(const std::vector<int>& a) { int best=a[0], current=a[0]; for(size_t i=1;i<a.size();i++){current=std::max(a[i],current+a[i]);best=std::max(best,current);} return best; }\nint main(){std::cout<<maxSubarray({-2,1,-3,4,-1,2,1,-5,4})<<\"\\n\";}",
+      "C": "#include <stdio.h>\nint maxSubarray(int a[], int n) { int best=a[0], current=a[0]; for(int i=1;i<n;i++){ if(current+a[i]<a[i]) current=a[i]; else current+=a[i]; if(current>best) best=current; } return best; }\nint main(void){int a[]={-2,1,-3,4,-1,2,1,-5,4}; printf(\"%d\\n\",maxSubarray(a,9));return 0;}",
+      "C#": "using System;\nclass Program { static int MaxSubarray(int[] a){int best=a[0], current=a[0]; for(int i=1;i<a.Length;i++){current=Math.Max(a[i],current+a[i]);best=Math.Max(best,current);}return best;} static void Main()=>Console.WriteLine(MaxSubarray(new[]{-2,1,-3,4,-1,2,1,-5,4})); }",
+      "Go": "package main\nimport \"fmt\"\nfunc maxSubarray(a []int) int { best,current:=a[0],a[0]; for _,v:=range a[1:] { if current+v < v { current=v } else { current+=v }; if current>best { best=current } }; return best }\nfunc main(){fmt.Println(maxSubarray([]int{-2,1,-3,4,-1,2,1,-5,4}))}",
+      "Rust": "fn max_subarray(a: &[i32]) -> i32 { let (mut best, mut current)=(a[0],a[0]); for &value in &a[1..] { current=value.max(current+value); best=best.max(current); } best }\nfn main(){println!(\"{}\",max_subarray(&[-2,1,-3,4,-1,2,1,-5,4]));}",
+      "Kotlin": "fun maxSubarray(a: IntArray): Int { var best=a[0]; var current=a[0]; for(v in a.drop(1)){current=maxOf(v,current+v);best=maxOf(best,current)}; return best }\nfun main(){println(maxSubarray(intArrayOf(-2,1,-3,4,-1,2,1,-5,4)))}",
+      "Swift": "func maxSubarray(_ a: [Int]) -> Int { var best=a[0], current=a[0]; for value in a.dropFirst(){current=max(value,current+value);best=max(best,current)}; return best }\nprint(maxSubarray([-2,1,-3,4,-1,2,1,-5,4]))",
+      "Ruby": "def max_subarray(a)\n  best = current = a[0]\n  a.drop(1).each { |v| current = [v,current+v].max; best=[best,current].max }\n  best\nend\nputs max_subarray([-2,1,-3,4,-1,2,1,-5,4])",
+      "PHP": "<?php\nfunction maxSubarray(array $a): int { $best=$current=$a[0]; foreach(array_slice($a,1) as $v){$current=max($v,$current+$v);$best=max($best,$current);} return $best;}\necho maxSubarray([-2,1,-3,4,-1,2,1,-5,4]), PHP_EOL;",
+      "Dart": "int maxSubarray(List<int> a) { var best=a[0], current=a[0]; for(final v in a.skip(1)){current=v>current+v?v:current+v;best=best>current?best:current;} return best;}\nvoid main()=>print(maxSubarray([-2,1,-3,4,-1,2,1,-5,4]));",
+      "SQL": "WITH values_list(idx, value) AS (VALUES (0,-2),(1,1),(2,-3),(3,4),(4,-1),(5,2),(6,1),(7,-5),(8,4)), sums AS (SELECT a.idx AS first_index, SUM(b.value) AS total FROM values_list a JOIN values_list b ON b.idx >= a.idx GROUP BY a.idx) SELECT MAX(total) AS max_subarray_sum FROM sums;"
+    }
+  },
+  {
+    "slug": "climbing-stairs",
+    "title": "Climbing stairs",
+    "difficulty": "Easy",
+    "topic": "Dynamic programming · Fibonacci",
+    "summary": "Count the distinct ways to reach the top one step at a time.",
+    "statement": "You are climbing a staircase with n steps. Each move can climb either one or two steps. Return the number of distinct ways to reach the top.",
+    "examples": [
+      {
+        "input": "n = 5",
+        "output": "8"
+      },
+      {
+        "input": "n = 2",
+        "output": "2"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 45"
+    ],
+    "starter_code": {
+      "Python 3": "def climb_stairs(steps):\n    one, two = 1, 1\n    for _ in range(steps):\n        one, two = two, one + two\n    return one\n\nprint(climb_stairs(5))",
+      "JavaScript": "function climbStairs(steps) {\n  let one = 1, two = 1;\n  for (let i = 0; i < steps; i++) [one, two] = [two, one + two];\n  return one;\n}\nconsole.log(climbStairs(5));",
+      "TypeScript": "function climbStairs(steps: number): number {\n  let one = 1, two = 1;\n  for (let i = 0; i < steps; i++) [one, two] = [two, one + two];\n  return one;\n}\nconsole.log(climbStairs(5));",
+      "Java": "class Main { static int climbStairs(int n){int one=1,two=1;for(int i=0;i<n;i++){int next=one+two;one=two;two=next;}return one;} public static void main(String[] args){System.out.println(climbStairs(5));} }",
+      "C++": "#include <iostream>\nint climbStairs(int n){int one=1,two=1;for(int i=0;i<n;i++){int next=one+two;one=two;two=next;}return one;}\nint main(){std::cout<<climbStairs(5)<<\"\\n\";}",
+      "C": "#include <stdio.h>\nint climbStairs(int n){int one=1,two=1;for(int i=0;i<n;i++){int next=one+two;one=two;two=next;}return one;}\nint main(void){printf(\"%d\\n\",climbStairs(5));return 0;}",
+      "C#": "using System;\nclass Program { static int ClimbStairs(int n){int one=1,two=1;for(int i=0;i<n;i++){int next=one+two;one=two;two=next;}return one;} static void Main()=>Console.WriteLine(ClimbStairs(5)); }",
+      "Go": "package main\nimport \"fmt\"\nfunc climbStairs(n int) int {one,two:=1,1;for i:=0;i<n;i++{one,two=two,one+two};return one}\nfunc main(){fmt.Println(climbStairs(5))}",
+      "Rust": "fn climb_stairs(n: usize) -> i32 { let (mut one,mut two)=(1,1); for _ in 0..n { (one,two)=(two,one+two); } one }\nfn main(){println!(\"{}\",climb_stairs(5));}",
+      "Kotlin": "fun climbStairs(n: Int): Int { var one=1; var two=1; repeat(n){ val next=one+two; one=two; two=next }; return one }\nfun main(){println(climbStairs(5))}",
+      "Swift": "func climbStairs(_ n: Int) -> Int { var one=1, two=1; for _ in 0..<n { (one,two)=(two,one+two) }; return one }\nprint(climbStairs(5))",
+      "Ruby": "def climb_stairs(n)\n  one = two = 1\n  n.times { one, two = two, one + two }\n  one\nend\nputs climb_stairs(5)",
+      "PHP": "<?php\nfunction climbStairs(int $n): int {$one=1;$two=1;for($i=0;$i<$n;$i++){[$one,$two]=[$two,$one+$two];}return $one;}\necho climbStairs(5), PHP_EOL;",
+      "Dart": "int climbStairs(int n){var one=1,two=1;for(var i=0;i<n;i++){final next=one+two;one=two;two=next;}return one;}\nvoid main()=>print(climbStairs(5));",
+      "SQL": "WITH RECURSIVE ways(step, one, two) AS (SELECT 0,1,1 UNION ALL SELECT step+1,two,one+two FROM ways WHERE step<5) SELECT one AS ways_to_climb FROM ways WHERE step=5;"
+    }
+  },
+  {
+    "slug": "count-vowels",
+    "title": "Count the vowels",
+    "difficulty": "Easy",
+    "topic": "Strings · Fundamentals",
+    "summary": "Count vowels in a string without being tripped up by letter case.",
+    "statement": "Given a string containing English letters and spaces, return the number of vowels (a, e, i, o, u). Treat uppercase and lowercase letters the same.",
+    "examples": [
+      {
+        "input": "\"codemento\"",
+        "output": "4"
+      },
+      {
+        "input": "\"Hello World\"",
+        "output": "3"
+      }
+    ],
+    "constraints": [
+      "0 ≤ text.length ≤ 10⁵"
+    ],
+    "starter_code": {
+      "Python 3": "def count_vowels(text):\n    return sum(letter.lower() in \"aeiou\" for letter in text)\n\nprint(count_vowels(\"codemento\"))",
+      "JavaScript": "function countVowels(text) {\n  return [...text.toLowerCase()].filter((letter) => \"aeiou\".includes(letter)).length;\n}\nconsole.log(countVowels(\"codemento\"));",
+      "TypeScript": "function countVowels(text: string): number {\n  return [...text.toLowerCase()].filter((letter) => \"aeiou\".includes(letter)).length;\n}\nconsole.log(countVowels(\"codemento\"));",
+      "Java": "class Main { static int countVowels(String text){int count=0;for(char c:text.toLowerCase().toCharArray())if(\"aeiou\".indexOf(c)>=0)count++;return count;} public static void main(String[] args){System.out.println(countVowels(\"codemento\"));} }",
+      "C++": "#include <iostream>\n#include <string>\n#include <cctype>\nint countVowels(std::string text){int count=0;for(char c:text){c=std::tolower(c);if(std::string(\"aeiou\").find(c)!=std::string::npos)count++;}return count;}\nint main(){std::cout<<countVowels(\"codemento\")<<\"\\n\";}",
+      "C": "#include <stdio.h>\n#include <ctype.h>\nint countVowels(const char *text){int count=0;for(int i=0;text[i];i++){char c=(char)tolower((unsigned char)text[i]);if(c=='a'||c=='e'||c=='i'||c=='o'||c=='u')count++;}return count;}\nint main(void){printf(\"%d\\n\",countVowels(\"codemento\"));return 0;}",
+      "C#": "using System;\nusing System.Linq;\nclass Program { static int CountVowels(string text)=>text.Count(c=>\"aeiou\".Contains(char.ToLower(c))); static void Main()=>Console.WriteLine(CountVowels(\"codemento\")); }",
+      "Go": "package main\nimport (\"fmt\"; \"strings\")\nfunc countVowels(text string) int {count:=0;for _,c:=range strings.ToLower(text){if strings.ContainsRune(\"aeiou\",c){count++}};return count}\nfunc main(){fmt.Println(countVowels(\"codemento\"))}",
+      "Rust": "fn count_vowels(text: &str) -> usize { text.to_lowercase().chars().filter(|c| \"aeiou\".contains(*c)).count() }\nfn main(){println!(\"{}\",count_vowels(\"codemento\"));}",
+      "Kotlin": "fun countVowels(text: String) = text.count { it.lowercaseChar() in \"aeiou\" }\nfun main(){println(countVowels(\"codemento\"))}",
+      "Swift": "func countVowels(_ text: String) -> Int { text.lowercased().filter { \"aeiou\".contains($0) }.count }\nprint(countVowels(\"codemento\"))",
+      "Ruby": "def count_vowels(text)\n  text.downcase.count { |letter| \"aeiou\".include?(letter) }\nend\nputs count_vowels(\"codemento\")",
+      "PHP": "<?php\nfunction countVowels(string $text): int {return preg_match_all(\"/[aeiou]/i\", $text);}\necho countVowels(\"codemento\"), PHP_EOL;",
+      "Dart": "int countVowels(String text)=>RegExp(r\"[aeiou]\",caseSensitive:false).allMatches(text).length;\nvoid main()=>print(countVowels(\"codemento\"));",
+      "SQL": "WITH input(text) AS (VALUES ('codemento')) SELECT length(text) - length(replace(replace(replace(replace(replace(lower(text),'a',''),'e',''),'i',''),'o',''),'u','')) AS vowel_count FROM input;"
+    }
+  },
+  {
+    "slug": "missing-number",
+    "title": "Missing number",
+    "difficulty": "Easy",
+    "topic": "Arrays · Math",
+    "summary": "Find the one missing value in a sequence from zero to n.",
+    "statement": "You are given an array containing n distinct numbers from the range [0, n]. Return the only number in that range that is missing.",
+    "examples": [
+      {
+        "input": "nums = [3, 0, 1]",
+        "output": "2"
+      },
+      {
+        "input": "nums = [0, 1]",
+        "output": "2"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁴",
+      "All values are unique and between 0 and n."
+    ],
+    "starter_code": {
+      "Python 3": "def missing_number(nums):\n    n = len(nums)\n    return n * (n + 1) // 2 - sum(nums)\n\nprint(missing_number([3, 0, 1]))",
+      "JavaScript": "function missingNumber(nums) { const n = nums.length; return n * (n + 1) / 2 - nums.reduce((sum, x) => sum + x, 0); }\nconsole.log(missingNumber([3, 0, 1]));",
+      "TypeScript": "function missingNumber(nums: number[]): number { const n = nums.length; return n * (n + 1) / 2 - nums.reduce((sum, x) => sum + x, 0); }\nconsole.log(missingNumber([3, 0, 1]));",
+      "Java": "import java.util.*;\nclass Main { static int missingNumber(int[] nums) { int n=nums.length, sum=n*(n+1)/2; for(int x:nums) sum-=x; return sum; } public static void main(String[] args){System.out.println(missingNumber(new int[]{3,0,1}));} }",
+      "C++": "#include <iostream>\n#include <vector>\nint missingNumber(const std::vector<int>& nums){int n=nums.size(), sum=n*(n+1)/2;for(int x:nums)sum-=x;return sum;}\nint main(){std::cout<<missingNumber({3,0,1})<<\"\\n\";}",
+      "C": "#include <stdio.h>\nint missingNumber(int nums[],int n){int sum=n*(n+1)/2;for(int i=0;i<n;i++)sum-=nums[i];return sum;}\nint main(void){int a[]={3,0,1};printf(\"%d\\n\",missingNumber(a,3));}",
+      "C#": "using System;\nclass Program { static int MissingNumber(int[] nums){int n=nums.Length,sum=n*(n+1)/2;foreach(int x in nums)sum-=x;return sum;} static void Main()=>Console.WriteLine(MissingNumber(new[]{3,0,1})); }",
+      "Go": "package main\nimport \"fmt\"\nfunc missingNumber(nums []int) int {n:=len(nums);sum:=n*(n+1)/2;for _,x:=range nums{sum-=x};return sum}\nfunc main(){fmt.Println(missingNumber([]int{3,0,1}))}",
+      "Rust": "fn missing_number(nums: &[i32]) -> i32 { let n=nums.len() as i32; n*(n+1)/2-nums.iter().sum::<i32>() }\nfn main(){println!(\"{}\",missing_number(&[3,0,1]));}",
+      "Kotlin": "fun missingNumber(nums: IntArray): Int { val n=nums.size; return n*(n+1)/2-nums.sum() }\nfun main(){println(missingNumber(intArrayOf(3,0,1)))}",
+      "Swift": "func missingNumber(_ nums: [Int]) -> Int { let n=nums.count; return n*(n+1)/2-nums.reduce(0,+) }\nprint(missingNumber([3,0,1]))",
+      "Ruby": "def missing_number(nums)\n  nums.length * (nums.length + 1) / 2 - nums.sum\nend\nputs missing_number([3,0,1])",
+      "PHP": "<?php\nfunction missingNumber(array $nums): int { $n=count($nums); return intdiv($n*($n+1),2)-array_sum($nums); }\necho missingNumber([3,0,1]), PHP_EOL;",
+      "Dart": "int missingNumber(List<int> nums){final n=nums.length;return n*(n+1)~/2-nums.fold(0,(a,b)=>a+b);}\nvoid main()=>print(missingNumber([3,0,1]));",
+      "SQL": "WITH nums(n) AS (VALUES (3),(0),(1)), bounds AS (SELECT COUNT(*) AS n FROM nums) SELECT n*(n+1)/2-COALESCE(SUM(nums.n),0) AS missing_number FROM bounds, nums;"
+    }
+  },
+  {
+    "slug": "valid-parentheses",
+    "title": "Valid parentheses",
+    "difficulty": "Easy",
+    "topic": "Strings · Stacks",
+    "summary": "Check whether every opening bracket closes in the right order.",
+    "statement": "Given a string containing only (), {}, and [], determine whether every opening bracket has the correct matching closer and the pairs are properly nested.",
+    "examples": [
+      {
+        "input": "text = \"([]){}\"",
+        "output": "true"
+      },
+      {
+        "input": "text = \"([)]\"",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "0 ≤ text.length ≤ 10⁴",
+      "text contains only bracket characters."
+    ],
+    "starter_code": {
+      "Python 3": "def is_valid(text):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for char in text:\n        if char in \"([{\": stack.append(char)\n        elif not stack or stack.pop() != pairs[char]: return False\n    return not stack\n\nprint(is_valid(\"([]){}\"))",
+      "JavaScript": "function isValid(text) { const pairs={\")\":\"(\",\"]\":\"[\",\"}\":\"{\"}, stack=[]; for(const c of text){if(\"([{\".includes(c)) stack.push(c); else if(stack.pop()!==pairs[c]) return false;} return stack.length===0; }\nconsole.log(isValid(\"([]){}\"));",
+      "TypeScript": "function isValid(text: string): boolean { const pairs: Record<string,string>={\")\":\"(\",\"]\":\"[\",\"}\":\"{\"}; const stack:string[]=[]; for(const c of text){if(\"([{\".includes(c)) stack.push(c); else if(stack.pop()!==pairs[c]) return false;} return stack.length===0; }\nconsole.log(isValid(\"([]){}\"));",
+      "Java": "import java.util.*;\nclass Main { static boolean isValid(String s){Map<Character,Character> p=Map.of(')','(',']','[','}','{');Deque<Character> st=new ArrayDeque<>();for(char c:s.toCharArray()){if(c=='('||c=='['||c=='{')st.push(c);else if(st.isEmpty()||st.pop()!=p.get(c))return false;}return st.isEmpty();} public static void main(String[]a){System.out.println(isValid(\"([]){}\"));} }",
+      "C++": "#include <iostream>\n#include <string>\n#include <vector>\nbool isValid(const std::string& s){std::vector<char> st;for(char c:s){if(c=='('||c=='['||c=='{')st.push_back(c);else{if(st.empty())return false;char o=st.back();st.pop_back();if((c==')'&&o!='(')||(c==']'&&o!='[')||(c=='}'&&o!='{'))return false;}}return st.empty();}\nint main(){std::cout<<std::boolalpha<<isValid(\"([]){}\")<<\"\\n\";}",
+      "C": "#include <stdio.h>\n#include <string.h>\nint isValid(const char*s){char st[10000];int top=0;for(int i=0;s[i];i++){char c=s[i];if(c=='('||c=='['||c=='{')st[top++]=c;else{if(!top)return 0;char o=st[--top];if((c==')'&&o!='(')||(c==']'&&o!='[')||(c=='}'&&o!='{'))return 0;}}return top==0;}\nint main(void){printf(\"%s\\n\",isValid(\"([]){}\")?\"true\":\"false\");}",
+      "C#": "using System; using System.Collections.Generic;\nclass Program { static bool IsValid(string s){var pairs=new Dictionary<char,char>{{')','('},{']','['},{'}','{'}};var st=new Stack<char>();foreach(char c in s){if(c=='('||c=='['||c=='{')st.Push(c);else if(st.Count==0||st.Pop()!=pairs[c])return false;}return st.Count==0;} static void Main()=>Console.WriteLine(IsValid(\"([]){}\")); }",
+      "Go": "package main\nimport \"fmt\"\nfunc isValid(s string)bool{st:=[]rune{};p:=map[rune]rune{')':'(',']':'[','}':'{'};for _,c:=range s{if c=='('||c=='['||c=='{'{st=append(st,c)}else{if len(st)==0||st[len(st)-1]!=p[c]{return false};st=st[:len(st)-1]}};return len(st)==0}\nfunc main(){fmt.Println(isValid(\"([]){}\"))}",
+      "Rust": "fn is_valid(s:&str)->bool{let mut st=Vec::new();for c in s.chars(){match c{'('|'['|'{'=>st.push(c),')'=>if st.pop()!=Some('('){return false},']'=>if st.pop()!=Some('['){return false},'}'=>if st.pop()!=Some('{'){return false},_=>()}}st.is_empty()}\nfn main(){println!(\"{}\",is_valid(\"([]){}\"));}",
+      "Kotlin": "fun isValid(s:String):Boolean{val st=mutableListOf<Char>();val p=mapOf(')' to '(',']' to '[','}' to '{');for(c in s){if(c in \"([{\") st.add(c) else if(st.isEmpty()||st.removeAt(st.lastIndex)!=p[c])return false};return st.isEmpty()}\nfun main(){println(isValid(\"([]){}\"))}",
+      "Swift": "func isValid(_ s:String)->Bool{var stack:[Character]=[];let pairs:[Character:Character]=[\")\":\"(\",\"]\":\"[\",\"}\":\"{\"];for c in s{if \"([{\".contains(c){stack.append(c)}else if stack.popLast() != pairs[c]{return false}};return stack.isEmpty}\nprint(isValid(\"([]){}\"))",
+      "Ruby": "def valid?(s)\n  pairs={\")\"=>\"(\",\"]\"=>\"[\",\"}\"=>\"{\"}; stack=[]\n  s.each_char{|c| if \"([{\".include?(c); stack<<c; elsif stack.pop!=pairs[c]; return false; end}; stack.empty?\nend\nputs valid?(\"([]){}\").to_s",
+      "PHP": "<?php\nfunction isValid(string $s): bool {$pairs=[\")\"=>\"(\",\"]\"=>\"[\",\"}\"=>\"{\"]; $stack=[]; foreach(str_split($s) as $c){if(in_array($c,[\"(\",\"[\",\"{\"]))$stack[]=$c;else if(array_pop($stack)!==($pairs[$c]??null))return false;}return count($stack)===0;}\nvar_export(isValid(\"([]){}\"));",
+      "Dart": "bool isValid(String s){final stack=<String>[];final pairs={\")\":\"(\",\"]\":\"[\",\"}\":\"{\"};for(final c in s.split(\"\")){if(\"([{\".contains(c))stack.add(c);else if(stack.isEmpty||stack.removeLast()!=pairs[c])return false;}return stack.isEmpty;}\nvoid main()=>print(isValid(\"([]){}\"));",
+      "SQL": "WITH RECURSIVE input(text) AS (VALUES ('([]){}')), scan(pos, stack, valid) AS (SELECT 1, '', 1 UNION ALL SELECT pos + 1, CASE WHEN substr(input.text, pos, 1) IN ('(', '[', '{') THEN stack || substr(input.text, pos, 1) WHEN (substr(input.text, pos, 1) = ')' AND substr(stack, -1) = '(') OR (substr(input.text, pos, 1) = ']' AND substr(stack, -1) = '[') OR (substr(input.text, pos, 1) = '}' AND substr(stack, -1) = '{') THEN substr(stack, 1, length(stack) - 1) ELSE stack END, CASE WHEN valid = 0 THEN 0 WHEN substr(input.text, pos, 1) IN ('(', '[', '{') THEN 1 WHEN (substr(input.text, pos, 1) = ')' AND substr(stack, -1) = '(') OR (substr(input.text, pos, 1) = ']' AND substr(stack, -1) = '[') OR (substr(input.text, pos, 1) = '}' AND substr(stack, -1) = '{') THEN 1 ELSE 0 END FROM scan CROSS JOIN input WHERE pos <= length(input.text)) SELECT valid = 1 AND stack = '' AS is_valid FROM scan CROSS JOIN input WHERE pos = length(input.text) + 1;"
+    }
+  }
+]

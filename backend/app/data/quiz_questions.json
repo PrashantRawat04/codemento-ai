@@ -1,0 +1,82 @@
+[
+  {
+    "id": "remainder-operator",
+    "category": "Python",
+    "difficulty": "Warm-up",
+    "prompt": "Which operator checks the remainder after division?",
+    "choices": ["//", "%", "**", "=="],
+    "answer_index": 1,
+    "explanation": "The modulo operator (%) gives the remainder. For example, 9 % 3 is 0, so 9 is divisible by 3.",
+    "points": 20
+  },
+  {
+    "id": "hash-lookup",
+    "category": "Data structures",
+    "difficulty": "Warm-up",
+    "prompt": "For Two Sum, what is the usual expected lookup time in a hash map?",
+    "choices": ["O(1)", "O(n)", "O(n²)", "O(log n)"],
+    "answer_index": 0,
+    "explanation": "A hash map lookup is O(1) on average, which lets Two Sum finish in O(n) expected time.",
+    "points": 20
+  },
+  {
+    "id": "off-by-one",
+    "category": "Debugging",
+    "difficulty": "Warm-up",
+    "prompt": "In Python, what does range(1, 5) produce?",
+    "choices": ["1, 2, 3, 4, 5", "1, 2, 3, 4", "0, 1, 2, 3, 4", "2, 3, 4, 5"],
+    "answer_index": 1,
+    "explanation": "The start is included and the stop is excluded, so range(1, 5) produces 1 through 4.",
+    "points": 20
+  },
+  {
+    "id": "array-mutation",
+    "category": "Arrays",
+    "difficulty": "Warm-up",
+    "prompt": "To reverse an array in place with two pointers, where should they start?",
+    "choices": ["Both at index 0", "One at each end", "Both at the middle", "At random positions"],
+    "answer_index": 1,
+    "explanation": "Starting at opposite ends lets you swap pairs and move inward using constant extra space.",
+    "points": 20
+  },
+  {
+    "id": "fizz-order",
+    "category": "Logic",
+    "difficulty": "Think fast",
+    "prompt": "In FizzBuzz, why check divisibility by 15 before divisibility by 3?",
+    "choices": ["15 is smaller", "To catch multiples of both 3 and 5 first", "It makes the loop faster", "The language requires it"],
+    "answer_index": 1,
+    "explanation": "A number divisible by 15 is also divisible by 3. Check the combined case first so it prints FizzBuzz instead of only Fizz.",
+    "points": 30
+  },
+  {
+    "id": "compile-vs-runtime",
+    "category": "Compiler basics",
+    "difficulty": "Think fast",
+    "prompt": "When does a syntax error usually appear?",
+    "choices": ["While parsing or compiling the code", "Only after a long loop", "Only when the network is down", "After the program exits successfully"],
+    "answer_index": 0,
+    "explanation": "A syntax error means the code does not follow the language grammar, so the compiler or parser usually reports it before execution.",
+    "points": 30
+  },
+  {
+    "id": "big-o",
+    "category": "Algorithms",
+    "difficulty": "Think fast",
+    "prompt": "If an algorithm checks every pair in an array of n values, what is its time complexity?",
+    "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+    "answer_index": 3,
+    "explanation": "Two nested passes over the values check about n × n pairs, giving O(n²) time.",
+    "points": 30
+  },
+  {
+    "id": "immutable-string",
+    "category": "Languages",
+    "difficulty": "Think fast",
+    "prompt": "What is a safe way to reverse a string in a language where strings are immutable?",
+    "choices": ["Change its bytes directly", "Build a reversed character array or buffer", "Rename the string", "Use a loop that never ends"],
+    "answer_index": 1,
+    "explanation": "Immutable strings cannot be changed in place. Copy characters into a mutable array or builder, reverse that, then create a new string.",
+    "points": 30
+  }
+]

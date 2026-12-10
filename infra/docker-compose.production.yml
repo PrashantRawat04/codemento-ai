@@ -1,0 +1,89 @@
+services:
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-codemento}
+      POSTGRES_USER: ${POSTGRES_USER:-codemento}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/.env.production}
+    volumes:
+      - codemento-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-codemento} -d ${POSTGRES_DB:-codemento}"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+  backend:
+    build:
+      context: ../backend
+      args:
+        INSTALL_RAG: "true"
+    restart: unless-stopped
+    environment:
+      APP_NAME: CodeMento API
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-codemento}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB:-codemento}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:?Set FRONTEND_ORIGIN to your public HTTPS URL}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in infra/.env.production}
+      SESSION_COOKIE_SECURE: "true"
+      AUTH_RATE_LIMIT_ENABLED: "true"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY in infra/.env.production}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      JUDGE0_BASE_URL: ${JUDGE0_BASE_URL:-https://ce.judge0.com}
+      JUDGE0_API_KEY: ${JUDGE0_API_KEY:-}
+      JUDGE0_AUTH_HEADER: ${JUDGE0_AUTH_HEADER:-X-Auth-Token}
+      JUDGE0_WAIT: ${JUDGE0_WAIT:-false}
+      SMTP_HOST: ${SMTP_HOST:?Set SMTP_HOST in infra/.env.production}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:?Set SMTP_USERNAME in infra/.env.production}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:?Set SMTP_PASSWORD in infra/.env.production}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:?Set SMTP_FROM_EMAIL in infra/.env.production}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+      SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
+      RAG_ENABLED: ${RAG_ENABLED:-true}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+      RAG_INDEX_PATH: /app/.cache/rag/faiss
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - codemento-rag-index:/app/.cache/rag/faiss
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ../frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN to your public domain}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - frontend
+
+volumes:
+  codemento-data:
+  codemento-rag-index:
+  caddy-data:
+  caddy-config:

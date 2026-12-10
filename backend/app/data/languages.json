@@ -1,0 +1,17 @@
+[
+  {"name":"Python 3","source_file":"solution.py"},
+  {"name":"JavaScript (Node.js)","source_file":"solution.js"},
+  {"name":"TypeScript","source_file":"solution.ts"},
+  {"name":"Java","source_file":"Main.java"},
+  {"name":"C++ (GCC)","source_file":"solution.cpp"},
+  {"name":"C (GCC)","source_file":"solution.c"},
+  {"name":"C#","source_file":"Program.cs"},
+  {"name":"Go","source_file":"solution.go"},
+  {"name":"Rust","source_file":"solution.rs"},
+  {"name":"Kotlin","source_file":"Main.kt"},
+  {"name":"Swift","source_file":"solution.swift"},
+  {"name":"Ruby","source_file":"solution.rb"},
+  {"name":"PHP","source_file":"solution.php"},
+  {"name":"Dart","source_file":"solution.dart"},
+  {"name":"SQL (SQLite)","source_file":"solution.sql"}
+]

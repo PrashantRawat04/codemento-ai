@@ -1,0 +1,49 @@
+services:
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-codemento}
+      POSTGRES_USER: ${POSTGRES_USER:-codemento}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-codemento-local}
+    volumes:
+      - codemento-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-codemento} -d ${POSTGRES_DB:-codemento}"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+  backend:
+    build:
+      context: ../backend
+      args:
+        INSTALL_RAG: ${INSTALL_RAG:-true}
+    restart: unless-stopped
+    env_file:
+      - ../backend/.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-codemento}:${POSTGRES_PASSWORD:-codemento-local}@database:5432/${POSTGRES_DB:-codemento}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5173}
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - codemento-rag-index:/app/.cache/rag
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ../frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  codemento-data:
+  codemento-rag-index:
