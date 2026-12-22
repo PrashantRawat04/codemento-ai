@@ -1,0 +1,14 @@
+[
+  {"question":"Why does binary search miss the first duplicate?","expected_terms":["lower-bound","duplicate"]},
+  {"question":"How do I detect mismatched nested brackets?","expected_terms":["stack","delimiter"]},
+  {"question":"Which shortest path method supports nonnegative weighted edges?","expected_terms":["dijkstra","weighted"]},
+  {"question":"Why is my Python list default argument shared between calls?","expected_terms":["mutable default","None"]},
+  {"question":"How can I avoid overflow in a binary search midpoint?","expected_terms":["midpoint","overflow"]},
+  {"question":"Why does SQL equality not find NULL values?","expected_terms":["IS NULL","three-valued"]},
+  {"question":"What should a lower-bound search return when duplicates exist?","expected_terms":["first position","duplicate"]},
+  {"question":"How do I keep a RAG vector index in sync with updated notes?","expected_terms":["content hash","manifest"]},
+  {"question":"Why can reversing bytes break an emoji or accented character?","expected_terms":["Unicode","multiple bytes"]},
+  {"question":"What makes an exchange argument useful for greedy algorithms?","expected_terms":["optimal solution","greedy choice"]},
+  {"question":"How should I explain a compiler error to a beginner?","expected_terms":["first","line"]},
+  {"question":"What should I do when a coding answer passes examples but fails hidden cases?","expected_terms":["edge-case","assumption"]}
+]

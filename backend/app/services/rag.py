@@ -20,6 +20,15 @@ def _notes_path() -> Path:
     return Path(__file__).resolve().parents[1] / "data" / "learning_notes.md"
 
 
+def _knowledge_files() -> list[Path]:
+    data_dir = _notes_path().parent
+    return sorted(data_dir.glob("*.md"))
+
+
+def _knowledge_text() -> str:
+    return "\n\n".join(f"# Source: {path.name}\n{path.read_text(encoding='utf-8')}" for path in _knowledge_files())
+
+
 def _index_path() -> Path:
     configured = Path(get_settings().rag_index_path)
     if not configured.is_absolute():
@@ -31,10 +40,12 @@ def _note_chunks():
     from langchain_core.documents import Document
     from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-    notes = _notes_path().read_text(encoding="utf-8")
-    sections = [section.strip() for section in notes.split("\n## ") if section.strip()]
-    documents = [Document(page_content=section, metadata={"source": "learning_notes.md"}) for section in sections]
-    splitter = RecursiveCharacterTextSplitter(chunk_size=900, chunk_overlap=120)
+    documents = []
+    for path in _knowledge_files():
+        notes = path.read_text(encoding="utf-8")
+        sections = [section.strip() for section in notes.split("\n## ") if section.strip()]
+        documents.extend(Document(page_content=section, metadata={"source": path.name}) for section in sections)
+    splitter = RecursiveCharacterTextSplitter(chunk_size=950, chunk_overlap=140)
     return splitter.split_documents(documents)
 
 
@@ -105,11 +116,11 @@ def retrieve_context(query: str) -> str:
     """Use semantic LangChain retrieval when enabled; retain a local keyword fallback."""
     global _last_mode, _last_error
 
-    knowledge_path = _notes_path()
-    if not knowledge_path.exists():
+    knowledge_files = _knowledge_files()
+    if not knowledge_files:
         _last_mode, _last_error = "empty", "Learning notes file is missing."
         return ""
-    chunks = [part.strip() for part in knowledge_path.read_text(encoding="utf-8").split("\n## ") if part.strip()]
+    chunks = [part.strip() for part in _knowledge_text().split("\n## ") if part.strip()]
     settings = get_settings()
     if settings.rag_enabled and chunks:
         try:

@@ -37,6 +37,7 @@ class ProblemRecord(Base):
     statement: Mapped[str] = mapped_column(Text)
     starter_code: Mapped[dict] = mapped_column(JSON, default=dict)
     examples: Mapped[list] = mapped_column(JSON, default=list)
+    test_cases: Mapped[list] = mapped_column(JSON, default=list)
     constraints: Mapped[list] = mapped_column(JSON, default=list)
 
 
@@ -59,6 +60,7 @@ class UserProgress(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), unique=True, index=True)
     drafts: Mapped[dict] = mapped_column(JSON, default=dict)
     saved_problem_slugs: Mapped[list] = mapped_column(JSON, default=list)
+    completed_problem_slugs: Mapped[list] = mapped_column(JSON, default=list)
     total_xp: Mapped[int] = mapped_column(Integer, default=0)
     best_quiz_score: Mapped[int] = mapped_column(Integer, default=0)
     quiz_runs: Mapped[int] = mapped_column(Integer, default=0)

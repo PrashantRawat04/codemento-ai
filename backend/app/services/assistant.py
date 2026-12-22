@@ -93,18 +93,18 @@ def _raise_provider_error(response: httpx.Response) -> None:
     raise RuntimeError(f"Gemini returned HTTP {status}. {detail or 'Please try again shortly.'}")
 
 
-async def ask_gemini(message: str, code: str, language: str, problem: str, history: list[dict[str, str]]) -> str:
+async def ask_gemini(message: str, code: str, language: str, problem: str, history: list[dict[str, str]], error_output: str = "") -> str:
     settings = get_settings()
     if not settings.gemini_api_key:
         raise RuntimeError("Gemini help is not configured yet. Add GEMINI_API_KEY to backend/.env.")
 
-    context = retrieve_context(f"{message} {problem} {language}")
+    context = retrieve_context(f"{message} {problem} {language} {code[:1200]} {error_output[:1200]}")
     system = (
         "You are CodeMento, a patient programming tutor. Explain the idea in beginner-friendly steps. "
         "When helping with a problem, give a hint before a full solution unless the learner explicitly asks for the full answer. "
         "Use the supplied programming context when relevant. Never claim code was executed unless execution output is provided."
     )
-    prompt = f"{system}\n\nLearning context:\n{context or 'No matching local notes; answer from general programming knowledge.'}\n\nProblem: {problem or 'Open coding workspace'}\nLanguage: {language or 'unspecified'}\nCode:\n```\n{code[:12000]}\n```\n\nLearner question: {message}"
+    prompt = f"{system}\n\nLearning context:\n{context or 'No matching local notes; answer from general programming knowledge.'}\n\nProblem: {problem or 'Open coding workspace'}\nLanguage: {language or 'unspecified'}\nCompiler or runtime output:\n{error_output[:12000] or 'No execution error was supplied.'}\n\nCode:\n```\n{code[:12000]}\n```\n\nLearner question: {message}"
     contents = []
     for turn in history[-8:]:
         role = "model" if turn.get("role") == "assistant" else "user"

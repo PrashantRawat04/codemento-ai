@@ -16,6 +16,7 @@ class RunRequest(BaseModel):
     language_name: str = ""
     problem_slug: str = "playground"
     stdin: str = ""
+    submit_solution: bool = False
 
 
 class AssistantRequest(BaseModel):
@@ -24,6 +25,7 @@ class AssistantRequest(BaseModel):
     language: str = ""
     problem_slug: str = ""
     history: list[dict[str, str]] = Field(default_factory=list, max_length=12)
+    error_output: str = Field(default="", max_length=12000)
 
 
 class QuizAnswerRequest(BaseModel):
@@ -89,6 +91,7 @@ class UserProgressOut(BaseModel):
     total_xp: int = 0
     best_quiz_score: int = 0
     quiz_runs: int = 0
+    completed_problem_slugs: list[str] = Field(default_factory=list)
 
 
 class LeaderboardEntry(BaseModel):

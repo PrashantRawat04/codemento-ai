@@ -371,5 +371,565 @@
       "Dart": "bool isValid(String s){final stack=<String>[];final pairs={\")\":\"(\",\"]\":\"[\",\"}\":\"{\"};for(final c in s.split(\"\")){if(\"([{\".contains(c))stack.add(c);else if(stack.isEmpty||stack.removeLast()!=pairs[c])return false;}return stack.isEmpty;}\nvoid main()=>print(isValid(\"([]){}\"));",
       "SQL": "WITH RECURSIVE input(text) AS (VALUES ('([]){}')), scan(pos, stack, valid) AS (SELECT 1, '', 1 UNION ALL SELECT pos + 1, CASE WHEN substr(input.text, pos, 1) IN ('(', '[', '{') THEN stack || substr(input.text, pos, 1) WHEN (substr(input.text, pos, 1) = ')' AND substr(stack, -1) = '(') OR (substr(input.text, pos, 1) = ']' AND substr(stack, -1) = '[') OR (substr(input.text, pos, 1) = '}' AND substr(stack, -1) = '{') THEN substr(stack, 1, length(stack) - 1) ELSE stack END, CASE WHEN valid = 0 THEN 0 WHEN substr(input.text, pos, 1) IN ('(', '[', '{') THEN 1 WHEN (substr(input.text, pos, 1) = ')' AND substr(stack, -1) = '(') OR (substr(input.text, pos, 1) = ']' AND substr(stack, -1) = '[') OR (substr(input.text, pos, 1) = '}' AND substr(stack, -1) = '{') THEN 1 ELSE 0 END FROM scan CROSS JOIN input WHERE pos <= length(input.text)) SELECT valid = 1 AND stack = '' AS is_valid FROM scan CROSS JOIN input WHERE pos = length(input.text) + 1;"
     }
+  },
+  {
+    "slug": "contains-duplicate",
+    "title": "Contains duplicate",
+    "difficulty": "Easy",
+    "topic": "Arrays · Hash sets",
+    "summary": "Given a list of integers, determine whether any value occurs more than once. Return true if a duplicate exists and false otherwise.",
+    "statement": "Given a list of integers, determine whether any value occurs more than once. Return true if a duplicate exists and false otherwise.",
+    "starter_code": {
+      "Python 3": "import sys\n\ndef solve(data):\n    # TODO: implement the challenge\n    return None\n\ndata = sys.stdin.read().strip()\nprint(solve(data))",
+      "JavaScript": "const fs = require(\"fs\");\nfunction solve(data) {\n  // TODO: implement the challenge\n  return null;\n}\nconst data = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(solve(data));",
+      "TypeScript": "function solve(data: string): unknown {\n  // TODO: implement the challenge\n  return null;\n}\nconsole.log(solve(\"\"));",
+      "Java": "import java.util.*;\nclass Main {\n  static String solve(String data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  public static void main(String[] args) {\n    System.out.println(solve(new Scanner(System.in).useDelimiter(\"\\\\A\").next()));\n  }\n}",
+      "C++": "#include <iostream>\n#include <string>\nusing namespace std;\nstring solve(const string& data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nint main() { string data; getline(cin, data); cout << solve(data) << \"\\n\"; }",
+      "C": "#include <stdio.h>\nint main(void) {\n  char input[100000];\n  if (fgets(input, sizeof(input), stdin)) {\n    /* TODO: implement the challenge */\n    puts(\"\");\n  }\n  return 0;\n}",
+      "C#": "using System;\nclass Program {\n  static string Solve(string data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  static void Main() => Console.WriteLine(Solve(Console.In.ReadToEnd()));\n}",
+      "Go": "package main\nimport (\"fmt\"; \"io\"; \"os\")\nfunc solve(data string) string {\n  // TODO: implement the challenge\n  return \"\"\n}\nfunc main() { data, _ := io.ReadAll(os.Stdin); fmt.Println(solve(string(data))) }",
+      "Rust": "use std::io::{self, Read};\nfn solve(data: &str) -> String {\n    // TODO: implement the challenge\n    String::new()\n}\nfn main() { let mut data = String::new(); io::stdin().read_to_string(&mut data).unwrap(); println!(\"{}\", solve(&data)); }",
+      "Kotlin": "fun solve(data: String): String {\n    // TODO: implement the challenge\n    return \"\"\n}\nfun main() { println(solve(generateSequence(::readLine).joinToString(\"\\n\"))) }",
+      "Swift": "import Foundation\nfunc solve(_ data: String) -> String {\n  // TODO: implement the challenge\n  return \"\"\n}\nprint(solve(String(data: FileHandle.standardInput.readDataToEndOfFile(), encoding: .utf8) ?? \"\"))",
+      "Ruby": "def solve(data)\n  # TODO: implement the challenge\n  nil\nend\nputs solve(STDIN.read)",
+      "PHP": "<?php\nfunction solve(string $data) {\n    // TODO: implement the challenge\n    return null;\n}\necho solve(stream_get_contents(STDIN));",
+      "Dart": "import \"dart:io\";\nString solve(String data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nvoid main() { print(solve(stdin.readLineSync() ?? \"\")); }",
+      "SQL": "-- TODO: write a query that solves the challenge using the provided input data.\nSELECT 1;"
+    },
+    "examples": [
+      {
+        "input": "1 2 3 1",
+        "output": "true",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "1 2 3 4",
+        "output": "false",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "7 7",
+        "output": "true",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number count ≤ 100000",
+      "Values may be negative."
+    ],
+    "test_cases": [
+      {
+        "input": "9 8 7 6",
+        "output": "false"
+      },
+      {
+        "input": "0 0 0",
+        "output": "true"
+      }
+    ]
+  },
+  {
+    "slug": "valid-anagram",
+    "title": "Valid anagram",
+    "difficulty": "Easy",
+    "topic": "Strings · Frequency maps",
+    "summary": "Given two lowercase strings, determine whether one can be rearranged to form the other. The strings are anagrams when every character occurs the same number of times.",
+    "statement": "Given two lowercase strings, determine whether one can be rearranged to form the other. The strings are anagrams when every character occurs the same number of times.",
+    "starter_code": {
+      "Python 3": "import sys\n\ndef solve(data):\n    # TODO: implement the challenge\n    return None\n\ndata = sys.stdin.read().strip()\nprint(solve(data))",
+      "JavaScript": "const fs = require(\"fs\");\nfunction solve(data) {\n  // TODO: implement the challenge\n  return null;\n}\nconst data = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(solve(data));",
+      "TypeScript": "function solve(data: string): unknown {\n  // TODO: implement the challenge\n  return null;\n}\nconsole.log(solve(\"\"));",
+      "Java": "import java.util.*;\nclass Main {\n  static String solve(String data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  public static void main(String[] args) {\n    System.out.println(solve(new Scanner(System.in).useDelimiter(\"\\\\A\").next()));\n  }\n}",
+      "C++": "#include <iostream>\n#include <string>\nusing namespace std;\nstring solve(const string& data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nint main() { string data; getline(cin, data); cout << solve(data) << \"\\n\"; }",
+      "C": "#include <stdio.h>\nint main(void) {\n  char input[100000];\n  if (fgets(input, sizeof(input), stdin)) {\n    /* TODO: implement the challenge */\n    puts(\"\");\n  }\n  return 0;\n}",
+      "C#": "using System;\nclass Program {\n  static string Solve(string data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  static void Main() => Console.WriteLine(Solve(Console.In.ReadToEnd()));\n}",
+      "Go": "package main\nimport (\"fmt\"; \"io\"; \"os\")\nfunc solve(data string) string {\n  // TODO: implement the challenge\n  return \"\"\n}\nfunc main() { data, _ := io.ReadAll(os.Stdin); fmt.Println(solve(string(data))) }",
+      "Rust": "use std::io::{self, Read};\nfn solve(data: &str) -> String {\n    // TODO: implement the challenge\n    String::new()\n}\nfn main() { let mut data = String::new(); io::stdin().read_to_string(&mut data).unwrap(); println!(\"{}\", solve(&data)); }",
+      "Kotlin": "fun solve(data: String): String {\n    // TODO: implement the challenge\n    return \"\"\n}\nfun main() { println(solve(generateSequence(::readLine).joinToString(\"\\n\"))) }",
+      "Swift": "import Foundation\nfunc solve(_ data: String) -> String {\n  // TODO: implement the challenge\n  return \"\"\n}\nprint(solve(String(data: FileHandle.standardInput.readDataToEndOfFile(), encoding: .utf8) ?? \"\"))",
+      "Ruby": "def solve(data)\n  # TODO: implement the challenge\n  nil\nend\nputs solve(STDIN.read)",
+      "PHP": "<?php\nfunction solve(string $data) {\n    // TODO: implement the challenge\n    return null;\n}\necho solve(stream_get_contents(STDIN));",
+      "Dart": "import \"dart:io\";\nString solve(String data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nvoid main() { print(solve(stdin.readLineSync() ?? \"\")); }",
+      "SQL": "-- TODO: write a query that solves the challenge using the provided input data.\nSELECT 1;"
+    },
+    "examples": [
+      {
+        "input": "anagram nagaram",
+        "output": "true",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "rat car",
+        "output": "false",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "a a",
+        "output": "true",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      }
+    ],
+    "constraints": [
+      "0 ≤ string length ≤ 100000",
+      "Input contains lowercase English letters."
+    ],
+    "test_cases": [
+      {
+        "input": "listen silent",
+        "output": "true"
+      },
+      {
+        "input": "ab aa",
+        "output": "false"
+      }
+    ]
+  },
+  {
+    "slug": "move-zeroes",
+    "title": "Move zeroes",
+    "difficulty": "Easy",
+    "topic": "Arrays · In-place updates",
+    "summary": "Move every zero in the integer list to its end while preserving the relative order of all nonzero values.",
+    "statement": "Move every zero in the integer list to its end while preserving the relative order of all nonzero values.",
+    "starter_code": {
+      "Python 3": "import sys\n\ndef solve(data):\n    # TODO: implement the challenge\n    return None\n\ndata = sys.stdin.read().strip()\nprint(solve(data))",
+      "JavaScript": "const fs = require(\"fs\");\nfunction solve(data) {\n  // TODO: implement the challenge\n  return null;\n}\nconst data = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(solve(data));",
+      "TypeScript": "function solve(data: string): unknown {\n  // TODO: implement the challenge\n  return null;\n}\nconsole.log(solve(\"\"));",
+      "Java": "import java.util.*;\nclass Main {\n  static String solve(String data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  public static void main(String[] args) {\n    System.out.println(solve(new Scanner(System.in).useDelimiter(\"\\\\A\").next()));\n  }\n}",
+      "C++": "#include <iostream>\n#include <string>\nusing namespace std;\nstring solve(const string& data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nint main() { string data; getline(cin, data); cout << solve(data) << \"\\n\"; }",
+      "C": "#include <stdio.h>\nint main(void) {\n  char input[100000];\n  if (fgets(input, sizeof(input), stdin)) {\n    /* TODO: implement the challenge */\n    puts(\"\");\n  }\n  return 0;\n}",
+      "C#": "using System;\nclass Program {\n  static string Solve(string data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  static void Main() => Console.WriteLine(Solve(Console.In.ReadToEnd()));\n}",
+      "Go": "package main\nimport (\"fmt\"; \"io\"; \"os\")\nfunc solve(data string) string {\n  // TODO: implement the challenge\n  return \"\"\n}\nfunc main() { data, _ := io.ReadAll(os.Stdin); fmt.Println(solve(string(data))) }",
+      "Rust": "use std::io::{self, Read};\nfn solve(data: &str) -> String {\n    // TODO: implement the challenge\n    String::new()\n}\nfn main() { let mut data = String::new(); io::stdin().read_to_string(&mut data).unwrap(); println!(\"{}\", solve(&data)); }",
+      "Kotlin": "fun solve(data: String): String {\n    // TODO: implement the challenge\n    return \"\"\n}\nfun main() { println(solve(generateSequence(::readLine).joinToString(\"\\n\"))) }",
+      "Swift": "import Foundation\nfunc solve(_ data: String) -> String {\n  // TODO: implement the challenge\n  return \"\"\n}\nprint(solve(String(data: FileHandle.standardInput.readDataToEndOfFile(), encoding: .utf8) ?? \"\"))",
+      "Ruby": "def solve(data)\n  # TODO: implement the challenge\n  nil\nend\nputs solve(STDIN.read)",
+      "PHP": "<?php\nfunction solve(string $data) {\n    // TODO: implement the challenge\n    return null;\n}\necho solve(stream_get_contents(STDIN));",
+      "Dart": "import \"dart:io\";\nString solve(String data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nvoid main() { print(solve(stdin.readLineSync() ?? \"\")); }",
+      "SQL": "-- TODO: write a query that solves the challenge using the provided input data.\nSELECT 1;"
+    },
+    "examples": [
+      {
+        "input": "0 1 0 3 12",
+        "output": "1 3 12 0 0",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "0 0",
+        "output": "0 0",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "4 2",
+        "output": "4 2",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number count ≤ 100000",
+      "Preserve the order of nonzero values."
+    ],
+    "test_cases": [
+      {
+        "input": "1 0 2 0 3",
+        "output": "1 2 3 0 0"
+      },
+      {
+        "input": "0 1 0",
+        "output": "1 0 0"
+      }
+    ]
+  },
+  {
+    "slug": "first-unique-character",
+    "title": "First unique character",
+    "difficulty": "Easy",
+    "topic": "Strings · Frequency maps",
+    "summary": "Return the zero-based index of the first character that occurs exactly once. Return -1 when every character repeats.",
+    "statement": "Return the zero-based index of the first character that occurs exactly once. Return -1 when every character repeats.",
+    "starter_code": {
+      "Python 3": "import sys\n\ndef solve(data):\n    # TODO: implement the challenge\n    return None\n\ndata = sys.stdin.read().strip()\nprint(solve(data))",
+      "JavaScript": "const fs = require(\"fs\");\nfunction solve(data) {\n  // TODO: implement the challenge\n  return null;\n}\nconst data = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(solve(data));",
+      "TypeScript": "function solve(data: string): unknown {\n  // TODO: implement the challenge\n  return null;\n}\nconsole.log(solve(\"\"));",
+      "Java": "import java.util.*;\nclass Main {\n  static String solve(String data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  public static void main(String[] args) {\n    System.out.println(solve(new Scanner(System.in).useDelimiter(\"\\\\A\").next()));\n  }\n}",
+      "C++": "#include <iostream>\n#include <string>\nusing namespace std;\nstring solve(const string& data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nint main() { string data; getline(cin, data); cout << solve(data) << \"\\n\"; }",
+      "C": "#include <stdio.h>\nint main(void) {\n  char input[100000];\n  if (fgets(input, sizeof(input), stdin)) {\n    /* TODO: implement the challenge */\n    puts(\"\");\n  }\n  return 0;\n}",
+      "C#": "using System;\nclass Program {\n  static string Solve(string data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  static void Main() => Console.WriteLine(Solve(Console.In.ReadToEnd()));\n}",
+      "Go": "package main\nimport (\"fmt\"; \"io\"; \"os\")\nfunc solve(data string) string {\n  // TODO: implement the challenge\n  return \"\"\n}\nfunc main() { data, _ := io.ReadAll(os.Stdin); fmt.Println(solve(string(data))) }",
+      "Rust": "use std::io::{self, Read};\nfn solve(data: &str) -> String {\n    // TODO: implement the challenge\n    String::new()\n}\nfn main() { let mut data = String::new(); io::stdin().read_to_string(&mut data).unwrap(); println!(\"{}\", solve(&data)); }",
+      "Kotlin": "fun solve(data: String): String {\n    // TODO: implement the challenge\n    return \"\"\n}\nfun main() { println(solve(generateSequence(::readLine).joinToString(\"\\n\"))) }",
+      "Swift": "import Foundation\nfunc solve(_ data: String) -> String {\n  // TODO: implement the challenge\n  return \"\"\n}\nprint(solve(String(data: FileHandle.standardInput.readDataToEndOfFile(), encoding: .utf8) ?? \"\"))",
+      "Ruby": "def solve(data)\n  # TODO: implement the challenge\n  nil\nend\nputs solve(STDIN.read)",
+      "PHP": "<?php\nfunction solve(string $data) {\n    // TODO: implement the challenge\n    return null;\n}\necho solve(stream_get_contents(STDIN));",
+      "Dart": "import \"dart:io\";\nString solve(String data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nvoid main() { print(solve(stdin.readLineSync() ?? \"\")); }",
+      "SQL": "-- TODO: write a query that solves the challenge using the provided input data.\nSELECT 1;"
+    },
+    "examples": [
+      {
+        "input": "leetcode",
+        "output": "0",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "loveleetcode",
+        "output": "2",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "aabb",
+        "output": "-1",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      }
+    ],
+    "constraints": [
+      "1 ≤ string length ≤ 100000",
+      "Input contains lowercase English letters."
+    ],
+    "test_cases": [
+      {
+        "input": "aabbcd",
+        "output": "4"
+      },
+      {
+        "input": "zzx",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "slug": "power-of-two",
+    "title": "Power of two",
+    "difficulty": "Easy",
+    "topic": "Math · Bit operations",
+    "summary": "Determine whether a positive integer is an exact power of two. Return false for zero and negative values.",
+    "statement": "Determine whether a positive integer is an exact power of two. Return false for zero and negative values.",
+    "starter_code": {
+      "Python 3": "import sys\n\ndef solve(data):\n    # TODO: implement the challenge\n    return None\n\ndata = sys.stdin.read().strip()\nprint(solve(data))",
+      "JavaScript": "const fs = require(\"fs\");\nfunction solve(data) {\n  // TODO: implement the challenge\n  return null;\n}\nconst data = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(solve(data));",
+      "TypeScript": "function solve(data: string): unknown {\n  // TODO: implement the challenge\n  return null;\n}\nconsole.log(solve(\"\"));",
+      "Java": "import java.util.*;\nclass Main {\n  static String solve(String data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  public static void main(String[] args) {\n    System.out.println(solve(new Scanner(System.in).useDelimiter(\"\\\\A\").next()));\n  }\n}",
+      "C++": "#include <iostream>\n#include <string>\nusing namespace std;\nstring solve(const string& data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nint main() { string data; getline(cin, data); cout << solve(data) << \"\\n\"; }",
+      "C": "#include <stdio.h>\nint main(void) {\n  char input[100000];\n  if (fgets(input, sizeof(input), stdin)) {\n    /* TODO: implement the challenge */\n    puts(\"\");\n  }\n  return 0;\n}",
+      "C#": "using System;\nclass Program {\n  static string Solve(string data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  static void Main() => Console.WriteLine(Solve(Console.In.ReadToEnd()));\n}",
+      "Go": "package main\nimport (\"fmt\"; \"io\"; \"os\")\nfunc solve(data string) string {\n  // TODO: implement the challenge\n  return \"\"\n}\nfunc main() { data, _ := io.ReadAll(os.Stdin); fmt.Println(solve(string(data))) }",
+      "Rust": "use std::io::{self, Read};\nfn solve(data: &str) -> String {\n    // TODO: implement the challenge\n    String::new()\n}\nfn main() { let mut data = String::new(); io::stdin().read_to_string(&mut data).unwrap(); println!(\"{}\", solve(&data)); }",
+      "Kotlin": "fun solve(data: String): String {\n    // TODO: implement the challenge\n    return \"\"\n}\nfun main() { println(solve(generateSequence(::readLine).joinToString(\"\\n\"))) }",
+      "Swift": "import Foundation\nfunc solve(_ data: String) -> String {\n  // TODO: implement the challenge\n  return \"\"\n}\nprint(solve(String(data: FileHandle.standardInput.readDataToEndOfFile(), encoding: .utf8) ?? \"\"))",
+      "Ruby": "def solve(data)\n  # TODO: implement the challenge\n  nil\nend\nputs solve(STDIN.read)",
+      "PHP": "<?php\nfunction solve(string $data) {\n    // TODO: implement the challenge\n    return null;\n}\necho solve(stream_get_contents(STDIN));",
+      "Dart": "import \"dart:io\";\nString solve(String data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nvoid main() { print(solve(stdin.readLineSync() ?? \"\")); }",
+      "SQL": "-- TODO: write a query that solves the challenge using the provided input data.\nSELECT 1;"
+    },
+    "examples": [
+      {
+        "input": "16",
+        "output": "true",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "18",
+        "output": "false",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "1",
+        "output": "true",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      }
+    ],
+    "constraints": [
+      "-2³¹ ≤ n ≤ 2³¹ - 1",
+      "Use a method that handles the full integer range."
+    ],
+    "test_cases": [
+      {
+        "input": "0",
+        "output": "false"
+      },
+      {
+        "input": "1024",
+        "output": "true"
+      }
+    ]
+  },
+  {
+    "slug": "best-time-stock",
+    "title": "Best time to buy and sell",
+    "difficulty": "Medium",
+    "topic": "Arrays · One-pass algorithms",
+    "summary": "Given daily stock prices, choose one day to buy and a later day to sell. Return the maximum profit; return zero when no positive profit is possible.",
+    "statement": "Given daily stock prices, choose one day to buy and a later day to sell. Return the maximum profit; return zero when no positive profit is possible.",
+    "starter_code": {
+      "Python 3": "import sys\n\ndef solve(data):\n    # TODO: implement the challenge\n    return None\n\ndata = sys.stdin.read().strip()\nprint(solve(data))",
+      "JavaScript": "const fs = require(\"fs\");\nfunction solve(data) {\n  // TODO: implement the challenge\n  return null;\n}\nconst data = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(solve(data));",
+      "TypeScript": "function solve(data: string): unknown {\n  // TODO: implement the challenge\n  return null;\n}\nconsole.log(solve(\"\"));",
+      "Java": "import java.util.*;\nclass Main {\n  static String solve(String data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  public static void main(String[] args) {\n    System.out.println(solve(new Scanner(System.in).useDelimiter(\"\\\\A\").next()));\n  }\n}",
+      "C++": "#include <iostream>\n#include <string>\nusing namespace std;\nstring solve(const string& data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nint main() { string data; getline(cin, data); cout << solve(data) << \"\\n\"; }",
+      "C": "#include <stdio.h>\nint main(void) {\n  char input[100000];\n  if (fgets(input, sizeof(input), stdin)) {\n    /* TODO: implement the challenge */\n    puts(\"\");\n  }\n  return 0;\n}",
+      "C#": "using System;\nclass Program {\n  static string Solve(string data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  static void Main() => Console.WriteLine(Solve(Console.In.ReadToEnd()));\n}",
+      "Go": "package main\nimport (\"fmt\"; \"io\"; \"os\")\nfunc solve(data string) string {\n  // TODO: implement the challenge\n  return \"\"\n}\nfunc main() { data, _ := io.ReadAll(os.Stdin); fmt.Println(solve(string(data))) }",
+      "Rust": "use std::io::{self, Read};\nfn solve(data: &str) -> String {\n    // TODO: implement the challenge\n    String::new()\n}\nfn main() { let mut data = String::new(); io::stdin().read_to_string(&mut data).unwrap(); println!(\"{}\", solve(&data)); }",
+      "Kotlin": "fun solve(data: String): String {\n    // TODO: implement the challenge\n    return \"\"\n}\nfun main() { println(solve(generateSequence(::readLine).joinToString(\"\\n\"))) }",
+      "Swift": "import Foundation\nfunc solve(_ data: String) -> String {\n  // TODO: implement the challenge\n  return \"\"\n}\nprint(solve(String(data: FileHandle.standardInput.readDataToEndOfFile(), encoding: .utf8) ?? \"\"))",
+      "Ruby": "def solve(data)\n  # TODO: implement the challenge\n  nil\nend\nputs solve(STDIN.read)",
+      "PHP": "<?php\nfunction solve(string $data) {\n    // TODO: implement the challenge\n    return null;\n}\necho solve(stream_get_contents(STDIN));",
+      "Dart": "import \"dart:io\";\nString solve(String data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nvoid main() { print(solve(stdin.readLineSync() ?? \"\")); }",
+      "SQL": "-- TODO: write a query that solves the challenge using the provided input data.\nSELECT 1;"
+    },
+    "examples": [
+      {
+        "input": "7 1 5 3 6 4",
+        "output": "5",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "7 6 4 3 1",
+        "output": "0",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "2 4",
+        "output": "2",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      }
+    ],
+    "constraints": [
+      "1 ≤ price count ≤ 100000",
+      "The buy day must come before the sell day."
+    ],
+    "test_cases": [
+      {
+        "input": "1 2 3 4",
+        "output": "3"
+      },
+      {
+        "input": "5 2 8",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "slug": "merge-sorted-arrays",
+    "title": "Merge sorted arrays",
+    "difficulty": "Easy",
+    "topic": "Arrays · Two pointers",
+    "summary": "Given two lists already sorted in ascending order, return one ascending list containing every value from both lists.",
+    "statement": "Given two lists already sorted in ascending order, return one ascending list containing every value from both lists.",
+    "starter_code": {
+      "Python 3": "import sys\n\ndef solve(data):\n    # TODO: implement the challenge\n    return None\n\ndata = sys.stdin.read().strip()\nprint(solve(data))",
+      "JavaScript": "const fs = require(\"fs\");\nfunction solve(data) {\n  // TODO: implement the challenge\n  return null;\n}\nconst data = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(solve(data));",
+      "TypeScript": "function solve(data: string): unknown {\n  // TODO: implement the challenge\n  return null;\n}\nconsole.log(solve(\"\"));",
+      "Java": "import java.util.*;\nclass Main {\n  static String solve(String data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  public static void main(String[] args) {\n    System.out.println(solve(new Scanner(System.in).useDelimiter(\"\\\\A\").next()));\n  }\n}",
+      "C++": "#include <iostream>\n#include <string>\nusing namespace std;\nstring solve(const string& data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nint main() { string data; getline(cin, data); cout << solve(data) << \"\\n\"; }",
+      "C": "#include <stdio.h>\nint main(void) {\n  char input[100000];\n  if (fgets(input, sizeof(input), stdin)) {\n    /* TODO: implement the challenge */\n    puts(\"\");\n  }\n  return 0;\n}",
+      "C#": "using System;\nclass Program {\n  static string Solve(string data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  static void Main() => Console.WriteLine(Solve(Console.In.ReadToEnd()));\n}",
+      "Go": "package main\nimport (\"fmt\"; \"io\"; \"os\")\nfunc solve(data string) string {\n  // TODO: implement the challenge\n  return \"\"\n}\nfunc main() { data, _ := io.ReadAll(os.Stdin); fmt.Println(solve(string(data))) }",
+      "Rust": "use std::io::{self, Read};\nfn solve(data: &str) -> String {\n    // TODO: implement the challenge\n    String::new()\n}\nfn main() { let mut data = String::new(); io::stdin().read_to_string(&mut data).unwrap(); println!(\"{}\", solve(&data)); }",
+      "Kotlin": "fun solve(data: String): String {\n    // TODO: implement the challenge\n    return \"\"\n}\nfun main() { println(solve(generateSequence(::readLine).joinToString(\"\\n\"))) }",
+      "Swift": "import Foundation\nfunc solve(_ data: String) -> String {\n  // TODO: implement the challenge\n  return \"\"\n}\nprint(solve(String(data: FileHandle.standardInput.readDataToEndOfFile(), encoding: .utf8) ?? \"\"))",
+      "Ruby": "def solve(data)\n  # TODO: implement the challenge\n  nil\nend\nputs solve(STDIN.read)",
+      "PHP": "<?php\nfunction solve(string $data) {\n    // TODO: implement the challenge\n    return null;\n}\necho solve(stream_get_contents(STDIN));",
+      "Dart": "import \"dart:io\";\nString solve(String data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nvoid main() { print(solve(stdin.readLineSync() ?? \"\")); }",
+      "SQL": "-- TODO: write a query that solves the challenge using the provided input data.\nSELECT 1;"
+    },
+    "examples": [
+      {
+        "input": "1 2 4 | 1 3 4",
+        "output": "1 1 2 3 4 4",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "| 0",
+        "output": "0",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "-2 5 | -1 6",
+        "output": "-2 -1 5 6",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      }
+    ],
+    "constraints": [
+      "0 ≤ each list length ≤ 100000",
+      "Input values may repeat."
+    ],
+    "test_cases": [
+      {
+        "input": "1 5 | 2 3",
+        "output": "1 2 3 5"
+      },
+      {
+        "input": "| |",
+        "output": ""
+      }
+    ]
+  },
+  {
+    "slug": "majority-element",
+    "title": "Majority element",
+    "difficulty": "Easy",
+    "topic": "Arrays · Counting",
+    "summary": "Return the value that occurs more than half the time. The input guarantees that a majority value exists.",
+    "statement": "Return the value that occurs more than half the time. The input guarantees that a majority value exists.",
+    "starter_code": {
+      "Python 3": "import sys\n\ndef solve(data):\n    # TODO: implement the challenge\n    return None\n\ndata = sys.stdin.read().strip()\nprint(solve(data))",
+      "JavaScript": "const fs = require(\"fs\");\nfunction solve(data) {\n  // TODO: implement the challenge\n  return null;\n}\nconst data = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(solve(data));",
+      "TypeScript": "function solve(data: string): unknown {\n  // TODO: implement the challenge\n  return null;\n}\nconsole.log(solve(\"\"));",
+      "Java": "import java.util.*;\nclass Main {\n  static String solve(String data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  public static void main(String[] args) {\n    System.out.println(solve(new Scanner(System.in).useDelimiter(\"\\\\A\").next()));\n  }\n}",
+      "C++": "#include <iostream>\n#include <string>\nusing namespace std;\nstring solve(const string& data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nint main() { string data; getline(cin, data); cout << solve(data) << \"\\n\"; }",
+      "C": "#include <stdio.h>\nint main(void) {\n  char input[100000];\n  if (fgets(input, sizeof(input), stdin)) {\n    /* TODO: implement the challenge */\n    puts(\"\");\n  }\n  return 0;\n}",
+      "C#": "using System;\nclass Program {\n  static string Solve(string data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  static void Main() => Console.WriteLine(Solve(Console.In.ReadToEnd()));\n}",
+      "Go": "package main\nimport (\"fmt\"; \"io\"; \"os\")\nfunc solve(data string) string {\n  // TODO: implement the challenge\n  return \"\"\n}\nfunc main() { data, _ := io.ReadAll(os.Stdin); fmt.Println(solve(string(data))) }",
+      "Rust": "use std::io::{self, Read};\nfn solve(data: &str) -> String {\n    // TODO: implement the challenge\n    String::new()\n}\nfn main() { let mut data = String::new(); io::stdin().read_to_string(&mut data).unwrap(); println!(\"{}\", solve(&data)); }",
+      "Kotlin": "fun solve(data: String): String {\n    // TODO: implement the challenge\n    return \"\"\n}\nfun main() { println(solve(generateSequence(::readLine).joinToString(\"\\n\"))) }",
+      "Swift": "import Foundation\nfunc solve(_ data: String) -> String {\n  // TODO: implement the challenge\n  return \"\"\n}\nprint(solve(String(data: FileHandle.standardInput.readDataToEndOfFile(), encoding: .utf8) ?? \"\"))",
+      "Ruby": "def solve(data)\n  # TODO: implement the challenge\n  nil\nend\nputs solve(STDIN.read)",
+      "PHP": "<?php\nfunction solve(string $data) {\n    // TODO: implement the challenge\n    return null;\n}\necho solve(stream_get_contents(STDIN));",
+      "Dart": "import \"dart:io\";\nString solve(String data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nvoid main() { print(solve(stdin.readLineSync() ?? \"\")); }",
+      "SQL": "-- TODO: write a query that solves the challenge using the provided input data.\nSELECT 1;"
+    },
+    "examples": [
+      {
+        "input": "3 2 3",
+        "output": "3",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "2 2 1 1 1 2 2",
+        "output": "2",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "-1 -1 -1 2",
+        "output": "-1",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      }
+    ],
+    "constraints": [
+      "1 ≤ number count ≤ 100000",
+      "A majority element is guaranteed."
+    ],
+    "test_cases": [
+      {
+        "input": "4 4 4 2 2",
+        "output": "4"
+      },
+      {
+        "input": "9",
+        "output": "9"
+      }
+    ]
+  },
+  {
+    "slug": "rotate-array",
+    "title": "Rotate array",
+    "difficulty": "Medium",
+    "topic": "Arrays · Modular arithmetic",
+    "summary": "Rotate the list to the right by k positions and return the resulting order. k can be larger than the list length.",
+    "statement": "Rotate the list to the right by k positions and return the resulting order. k can be larger than the list length.",
+    "starter_code": {
+      "Python 3": "import sys\n\ndef solve(data):\n    # TODO: implement the challenge\n    return None\n\ndata = sys.stdin.read().strip()\nprint(solve(data))",
+      "JavaScript": "const fs = require(\"fs\");\nfunction solve(data) {\n  // TODO: implement the challenge\n  return null;\n}\nconst data = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(solve(data));",
+      "TypeScript": "function solve(data: string): unknown {\n  // TODO: implement the challenge\n  return null;\n}\nconsole.log(solve(\"\"));",
+      "Java": "import java.util.*;\nclass Main {\n  static String solve(String data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  public static void main(String[] args) {\n    System.out.println(solve(new Scanner(System.in).useDelimiter(\"\\\\A\").next()));\n  }\n}",
+      "C++": "#include <iostream>\n#include <string>\nusing namespace std;\nstring solve(const string& data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nint main() { string data; getline(cin, data); cout << solve(data) << \"\\n\"; }",
+      "C": "#include <stdio.h>\nint main(void) {\n  char input[100000];\n  if (fgets(input, sizeof(input), stdin)) {\n    /* TODO: implement the challenge */\n    puts(\"\");\n  }\n  return 0;\n}",
+      "C#": "using System;\nclass Program {\n  static string Solve(string data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  static void Main() => Console.WriteLine(Solve(Console.In.ReadToEnd()));\n}",
+      "Go": "package main\nimport (\"fmt\"; \"io\"; \"os\")\nfunc solve(data string) string {\n  // TODO: implement the challenge\n  return \"\"\n}\nfunc main() { data, _ := io.ReadAll(os.Stdin); fmt.Println(solve(string(data))) }",
+      "Rust": "use std::io::{self, Read};\nfn solve(data: &str) -> String {\n    // TODO: implement the challenge\n    String::new()\n}\nfn main() { let mut data = String::new(); io::stdin().read_to_string(&mut data).unwrap(); println!(\"{}\", solve(&data)); }",
+      "Kotlin": "fun solve(data: String): String {\n    // TODO: implement the challenge\n    return \"\"\n}\nfun main() { println(solve(generateSequence(::readLine).joinToString(\"\\n\"))) }",
+      "Swift": "import Foundation\nfunc solve(_ data: String) -> String {\n  // TODO: implement the challenge\n  return \"\"\n}\nprint(solve(String(data: FileHandle.standardInput.readDataToEndOfFile(), encoding: .utf8) ?? \"\"))",
+      "Ruby": "def solve(data)\n  # TODO: implement the challenge\n  nil\nend\nputs solve(STDIN.read)",
+      "PHP": "<?php\nfunction solve(string $data) {\n    // TODO: implement the challenge\n    return null;\n}\necho solve(stream_get_contents(STDIN));",
+      "Dart": "import \"dart:io\";\nString solve(String data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nvoid main() { print(solve(stdin.readLineSync() ?? \"\")); }",
+      "SQL": "-- TODO: write a query that solves the challenge using the provided input data.\nSELECT 1;"
+    },
+    "examples": [
+      {
+        "input": "1 2 3 4 5 6 7 | 3",
+        "output": "5 6 7 1 2 3 4",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "-1 -100 3 99 | 2",
+        "output": "3 99 -1 -100",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      },
+      {
+        "input": "1 2 | 0",
+        "output": "1 2",
+        "explanation": "Use this case to check ordinary behavior and an important boundary."
+      }
+    ],
+    "constraints": [
+      "1 ≤ number count ≤ 100000",
+      "0 ≤ k ≤ 10⁹"
+    ],
+    "test_cases": [
+      {
+        "input": "1 2 3 | 4",
+        "output": "3 1 2"
+      },
+      {
+        "input": "1 | 9",
+        "output": "1"
+      }
+    ]
+  },
+  {
+    "slug": "is-subsequence",
+    "title": "Is subsequence",
+    "difficulty": "Easy",
+    "topic": "Strings · Two pointers",
+    "summary": "Determine whether the first string is a subsequence of the second: its characters appear in the same order, but need not be adjacent.",
+    "statement": "Determine whether the first string is a subsequence of the second: its characters appear in the same order, but need not be adjacent.",
+    "starter_code": {
+      "Python 3": "import sys\n\ndef solve(data):\n    # TODO: implement the challenge\n    return None\n\ndata = sys.stdin.read().strip()\nprint(solve(data))",
+      "JavaScript": "const fs = require(\"fs\");\nfunction solve(data) {\n  // TODO: implement the challenge\n  return null;\n}\nconst data = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(solve(data));",
+      "TypeScript": "function solve(data: string): unknown {\n  // TODO: implement the challenge\n  return null;\n}\nconsole.log(solve(\"\"));",
+      "Java": "import java.util.*;\nclass Main {\n  static String solve(String data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  public static void main(String[] args) {\n    System.out.println(solve(new Scanner(System.in).useDelimiter(\"\\\\A\").next()));\n  }\n}",
+      "C++": "#include <iostream>\n#include <string>\nusing namespace std;\nstring solve(const string& data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nint main() { string data; getline(cin, data); cout << solve(data) << \"\\n\"; }",
+      "C": "#include <stdio.h>\nint main(void) {\n  char input[100000];\n  if (fgets(input, sizeof(input), stdin)) {\n    /* TODO: implement the challenge */\n    puts(\"\");\n  }\n  return 0;\n}",
+      "C#": "using System;\nclass Program {\n  static string Solve(string data) {\n    // TODO: implement the challenge\n    return \"\";\n  }\n  static void Main() => Console.WriteLine(Solve(Console.In.ReadToEnd()));\n}",
+      "Go": "package main\nimport (\"fmt\"; \"io\"; \"os\")\nfunc solve(data string) string {\n  // TODO: implement the challenge\n  return \"\"\n}\nfunc main() { data, _ := io.ReadAll(os.Stdin); fmt.Println(solve(string(data))) }",
+      "Rust": "use std::io::{self, Read};\nfn solve(data: &str) -> String {\n    // TODO: implement the challenge\n    String::new()\n}\nfn main() { let mut data = String::new(); io::stdin().read_to_string(&mut data).unwrap(); println!(\"{}\", solve(&data)); }",
+      "Kotlin": "fun solve(data: String): String {\n    // TODO: implement the challenge\n    return \"\"\n}\nfun main() { println(solve(generateSequence(::readLine).joinToString(\"\\n\"))) }",
+      "Swift": "import Foundation\nfunc solve(_ data: String) -> String {\n  // TODO: implement the challenge\n  return \"\"\n}\nprint(solve(String(data: FileHandle.standardInput.readDataToEndOfFile(), encoding: .utf8) ?? \"\"))",
+      "Ruby": "def solve(data)\n  # TODO: implement the challenge\n  nil\nend\nputs solve(STDIN.read)",
+      "PHP": "<?php\nfunction solve(string $data) {\n    // TODO: implement the challenge\n    return null;\n}\necho solve(stream_get_contents(STDIN));",
+      "Dart": "import \"dart:io\";\nString solve(String data) {\n  // TODO: implement the challenge\n  return \"\";\n}\nvoid main() { print(solve(stdin.readLineSync() ?? \"\")); }",
+      "SQL": "-- TODO: write a query that solves the challenge using the provided input data.\nSELECT 1;"
+    },
+    "examples": [
+      {
+        "input": "ace\nabcde",
+        "output": "true",
+        "explanation": "The letters appear in order, with characters between them."
+      },
+      {
+        "input": "aec\nabcde",
+        "output": "false",
+        "explanation": "The c appears before the e, so the required order is not present."
+      },
+      {
+        "input": "\nabc",
+        "output": "true",
+        "explanation": "An empty string is a subsequence of every string."
+      }
+    ],
+    "constraints": [
+      "0 ≤ first string length ≤ 100000",
+      "0 ≤ second string length ≤ 100000"
+    ],
+    "test_cases": [
+      {
+        "input": "b\nabc",
+        "output": "true"
+      },
+      {
+        "input": "ca\nabc",
+        "output": "false"
+      }
+    ]
   }
 ]

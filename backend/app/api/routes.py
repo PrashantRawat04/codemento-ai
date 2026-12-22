@@ -5,6 +5,7 @@ import random
 import secrets
 import smtplib
 import time
+from datetime import timezone
 from urllib.parse import quote
 
 import httpx
@@ -205,12 +206,95 @@ def _progress_for(db: Session, user: User) -> UserProgress:
     progress = db.scalar(select(UserProgress).where(UserProgress.user_id == user.id))
     if progress:
         return progress
-    progress = UserProgress(user_id=user.id, drafts={}, saved_problem_slugs=[], total_xp=0,
+    progress = UserProgress(user_id=user.id, drafts={}, saved_problem_slugs=[], completed_problem_slugs=[], total_xp=0,
                             best_quiz_score=0, quiz_runs=0)
     db.add(progress)
     db.commit()
     db.refresh(progress)
     return progress
+
+
+@router.get("/learning/dashboard")
+def learning_dashboard(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """Build a personalized practice plan from the learner's real compiler history."""
+    _seed_problems(db)
+    problems = db.query(ProblemRecord).order_by(ProblemRecord.slug).all()
+    runs = db.query(Submission).filter(Submission.user_id == user.id).order_by(Submission.created_at.desc()).limit(500).all()
+    progress = _progress_for(db, user)
+    completed = set(progress.completed_problem_slugs or [])
+    per_problem = {}
+    for run in runs:
+        stats = per_problem.setdefault(run.problem_slug, {"attempts": 0, "failures": 0, "accepted": False})
+        stats["attempts"] += 1
+        accepted = "accepted" in run.status.lower() and "all tests" in run.status.lower()
+        stats["accepted"] = stats["accepted"] or accepted
+        stats["failures"] += 0 if accepted else 1
+
+    topics = {}
+    for problem in problems:
+        topic = problem.topic.split("·")[0].strip()
+        stats = topics.setdefault(topic, {"topic": topic, "problem_count": 0, "completed": 0, "attempts": 0, "failures": 0})
+        stats["problem_count"] += 1
+        stats["completed"] += int(problem.slug in completed or per_problem.get(problem.slug, {}).get("accepted", False))
+        problem_stats = per_problem.get(problem.slug, {})
+        stats["attempts"] += problem_stats.get("attempts", 0)
+        stats["failures"] += problem_stats.get("failures", 0)
+
+    paths = []
+    for topic, stats in topics.items():
+        completion = round(100 * stats["completed"] / stats["problem_count"])
+        paths.append({**stats, "completion_percent": completion,
+                      "recommendation": "Review a worked example" if stats["failures"] > stats["completed"] else "Continue with the next challenge"})
+    paths.sort(key=lambda item: (item["completion_percent"], -item["failures"], item["topic"]))
+
+    recommendations = []
+    for problem in problems:
+        if problem.slug in completed or per_problem.get(problem.slug, {}).get("accepted"):
+            continue
+        attempts = per_problem.get(problem.slug, {}).get("attempts", 0)
+        recommendations.append({"slug": problem.slug, "title": problem.title, "topic": problem.topic,
+                                "difficulty": problem.difficulty, "summary": problem.summary,
+                                "attempts": attempts, "reason": "Pick up where you left off" if attempts else "A fresh challenge matched to your current path"})
+    recommendations.sort(key=lambda item: (-item["attempts"], item["difficulty"] != "Easy", item["title"]))
+
+    now = int(time.time())
+    day_counts = {}
+    for run in runs:
+        stamp = run.created_at.timestamp() if run.created_at.tzinfo else run.created_at.replace(tzinfo=timezone.utc).timestamp()
+        key = time.strftime("%Y-%m-%d", time.gmtime(stamp))
+        day_counts[key] = day_counts.get(key, 0) + 1
+    activity = []
+    for offset in range(13, -1, -1):
+        day = time.strftime("%Y-%m-%d", time.gmtime(now - offset * 86400))
+        activity.append({"date": day, "runs": day_counts.get(day, 0)})
+    active_days = sum(1 for count in day_counts.values() if count)
+    solved = len(completed | {slug for slug, values in per_problem.items() if values["accepted"]})
+    accepted_runs = sum(1 for run in runs if "accepted" in run.status.lower() and "all tests" in run.status.lower())
+    badges = [
+        {"id": "first-run", "name": "First Steps", "description": "Run your first program", "icon": "terminal", "earned": bool(runs)},
+        {"id": "first-solve", "name": "Problem Solver", "description": "Get your first accepted solution", "icon": "check", "earned": solved >= 1},
+        {"id": "five-solves", "name": "On a Roll", "description": "Solve five different challenges", "icon": "flame", "earned": solved >= 5},
+        {"id": "ten-runs", "name": "Keep Iterating", "description": "Make ten compiler runs", "icon": "repeat", "earned": len(runs) >= 10},
+        {"id": "quiz-three", "name": "Arcade Regular", "description": "Finish three quiz sprints", "icon": "gamepad", "earned": progress.quiz_runs >= 3},
+        {"id": "week-practice", "name": "Steady Practice", "description": "Practice on seven different days", "icon": "calendar", "earned": active_days >= 7},
+    ]
+    total = len(runs)
+    return {"stats": {"total_runs": total, "accepted_runs": accepted_runs, "solved_problems": solved,
+                      "success_rate": round(100 * accepted_runs / total) if total else 0,
+                      "quiz_runs": progress.quiz_runs, "total_xp": progress.total_xp,
+                      "active_days": active_days, "saved_problems": len(progress.saved_problem_slugs or [])},
+            "activity": activity, "paths": paths, "recommendations": recommendations[:6], "badges": badges}
+
+
+@router.get("/learning/library")
+def learning_library(_user: User = Depends(get_current_user)):
+    paths = sorted((Path(__file__).resolve().parents[1] / "data").glob("*.md"))
+    text = "\n\n".join(path.read_text(encoding="utf-8") for path in paths)
+    sections = [part.strip() for part in text.split("\n## ") if part.strip()]
+    titles = [section.splitlines()[0].lstrip("# ").strip() for section in sections]
+    return {"title": "CodeMento Learning Library", "source": "curated-local-notes", "files": [path.name for path in paths],
+            "lesson_count": len(titles), "word_count": len(text.split()),
+            "retrieval": retrieval_status(), "topics": titles}
 
 
 @router.get("/account/progress", response_model=UserProgressOut)
@@ -349,8 +433,40 @@ async def submit(request: RunRequest, db: Session = Depends(get_db), _user: User
     if len(request.source_code) > settings.max_code_chars:
         raise HTTPException(status_code=413, detail=f"Code is too long. Limit: {settings.max_code_chars} characters.")
     payload = {"source_code": request.source_code, "language_id": request.language_id, "stdin": request.stdin}
+    sample_results = []
     try:
-        result = await judge0.run_code(payload)
+        if request.submit_solution and request.problem_slug != "playground":
+            challenge = db.get(ProblemRecord, request.problem_slug)
+            examples = challenge.examples if challenge else []
+            test_cases = challenge.test_cases if challenge else []
+            cases = list(examples or []) + list(test_cases or [])
+            if not cases:
+                raise HTTPException(status_code=422, detail="This challenge has no sample cases to check.")
+            for index, example in enumerate(cases, 1):
+                case_payload = {**payload, "stdin": str(example.get("input", ""))}
+                case_result = await judge0.run_code(case_payload)
+                case_status = (case_result.get("status") or {}).get("description", "Queued")
+                expected = " ".join(str(example.get("output", "")).strip().lower().split())
+                actual = " ".join(str(case_result.get("stdout") or "").strip().lower().split())
+                passed = case_status.lower() in {"accepted", "finished"} and actual == expected
+                sample_results.append({"case": index, "passed": passed, "expected": example.get("output", ""),
+                                       "actual": case_result.get("stdout") or "", "status": case_status,
+                                       "error": case_result.get("compile_output") or case_result.get("stderr") or ""})
+                if not passed and case_status.lower() not in {"accepted", "finished"}:
+                    break
+            passed_count = sum(item["passed"] for item in sample_results)
+            if passed_count == len(cases):
+                result = {"status": {"description": "Accepted · all tests"}, "stdout": f"All {passed_count} public and private test cases passed.", "stderr": "", "compile_output": "", "time": None, "memory": None}
+            else:
+                failed = next(item for item in sample_results if not item["passed"])
+                hidden_failure = failed["case"] > len(examples)
+                mismatch = "A private test case failed." if hidden_failure else f"Sample {failed['case']} failed. Expected: {failed['expected']}\nReceived: {failed['actual']}"
+                failure_label = "private tests" if hidden_failure else f"sample {failed['case']}"
+                result = {"status": {"description": failed["status"] if failed["status"].lower() not in {"accepted", "finished"} else f"Wrong Answer · {failure_label}"},
+                          "stdout": f"{passed_count}/{len(cases)} test cases passed.\n{mismatch}",
+                          "stderr": failed["error"], "compile_output": failed["error"], "time": None, "memory": None}
+        else:
+            result = await judge0.run_code(payload)
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except httpx.TimeoutException as exc:
@@ -377,9 +493,20 @@ async def submit(request: RunRequest, db: Session = Depends(get_db), _user: User
     db.add(record)
     db.commit()
     db.refresh(record)
+    xp_earned = 0
+    if request.submit_solution and "accepted" in status.lower() and "all tests" in status.lower() and request.problem_slug != "playground":
+        progress = _progress_for(db, _user)
+        completed = list(progress.completed_problem_slugs or [])
+        if request.problem_slug not in completed:
+            completed.append(request.problem_slug)
+            progress.completed_problem_slugs = completed
+            progress.total_xp += 50
+            xp_earned = 50
+            db.commit()
     return {"id": record.id, "status": status, "stdout": record.stdout, "stderr": record.stderr,
-            "compile_output": record.compile_output, "time": record.time_seconds,
-            "memory": record.memory_kb, "token": result.get("token")}
+            "compile_output": record.compile_output, "time": record.time_seconds, "xp_earned": xp_earned,
+            "memory": record.memory_kb, "token": result.get("token"),
+            "test_results": {"passed": sum(item["passed"] for item in sample_results), "total": len(sample_results)} if request.submit_solution else None}
 
 
 @router.get("/submissions/mine")
@@ -396,7 +523,7 @@ async def assistant_message(request: AssistantRequest, _user: User = Depends(get
     if len(request.source_code) > settings.max_code_chars:
         raise HTTPException(status_code=413, detail="Code is too long to include in a help request.")
     try:
-        answer = await assistant.ask_gemini(request.message, request.source_code, request.language, request.problem_slug, request.history)
+        answer = await assistant.ask_gemini(request.message, request.source_code, request.language, request.problem_slug, request.history, request.error_output)
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except httpx.TimeoutException as exc:

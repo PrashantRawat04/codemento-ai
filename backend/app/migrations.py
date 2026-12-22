@@ -24,6 +24,14 @@ def upgrade_schema() -> None:
                 connection.execute(text("ALTER TABLE users ADD COLUMN email_verified BOOLEAN NOT NULL DEFAULT TRUE"))
             if "session_version" not in columns:
                 connection.execute(text("ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0"))
+        if "user_progress" in tables:
+            columns = {column["name"] for column in inspector.get_columns("user_progress")}
+            if "completed_problem_slugs" not in columns:
+                connection.execute(text("ALTER TABLE user_progress ADD COLUMN completed_problem_slugs JSON NOT NULL DEFAULT '[]'"))
+        if "problems" in tables:
+            columns = {column["name"] for column in inspector.get_columns("problems")}
+            if "test_cases" not in columns:
+                connection.execute(text("ALTER TABLE problems ADD COLUMN test_cases JSON NOT NULL DEFAULT '[]'"))
         connection.execute(text(
             "CREATE TABLE IF NOT EXISTS schema_migrations "
             "(version INTEGER PRIMARY KEY, applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)"
