@@ -13,6 +13,8 @@
 
 The curated corpus lives in `backend/app/data/learning_notes.md` and `backend/app/data/learning_library.md`. The 12-question benchmark is in `backend/app/data/rag_benchmark.json`. Run `python -m scripts.evaluate_rag` from the backend directory after installing `requirements-rag.txt`. Record the printed retrieval mode and coverage with the release notes. A `CHECK` result means inspect the retrieved passage and adjust the note or query; the benchmark does not grade Gemini answer quality.
 
+Latest local semantic retrieval run: **12/12 expected-concept checks (100%)** using LangChain, BAAI BGE small English v1.5, FastEmbed ONNX, and FAISS. This result checks retrieval coverage only; it is not a model-answer accuracy score.
+
 ## Manual learner journey
 
 1. Create an account, verify it when SMTP is configured, sign out, and sign in again.

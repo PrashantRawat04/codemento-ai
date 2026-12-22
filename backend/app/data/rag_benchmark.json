@@ -10,5 +10,5 @@
   {"question":"Why can reversing bytes break an emoji or accented character?","expected_terms":["Unicode","multiple bytes"]},
   {"question":"What makes an exchange argument useful for greedy algorithms?","expected_terms":["optimal solution","greedy choice"]},
   {"question":"How should I explain a compiler error to a beginner?","expected_terms":["first","line"]},
-  {"question":"What should I do when a coding answer passes examples but fails hidden cases?","expected_terms":["edge-case","assumption"]}
+  {"question":"What should I do when sample cases pass but the hidden cases fail?","expected_terms":["hidden cases","assumptions"]}
 ]

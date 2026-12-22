@@ -32,7 +32,12 @@ def _knowledge_text() -> str:
 def _index_path() -> Path:
     configured = Path(get_settings().rag_index_path)
     if not configured.is_absolute():
-        configured = Path(__file__).resolve().parents[2] / configured
+        if os.getenv("VERCEL"):
+            # Vercel function bundles are read-only; /tmp is writable for the life
+            # of a warm function and safely holds both the index and model cache.
+            configured = Path("/tmp/codemento-rag/faiss")
+        else:
+            configured = Path(__file__).resolve().parents[2] / configured
     return configured
 
 
@@ -60,7 +65,7 @@ def _get_retriever():
     os.environ["HF_XET_CACHE"] = str(model_cache / "xet")
 
     from langchain_community.vectorstores import FAISS
-    from langchain_huggingface import HuggingFaceEmbeddings
+    from langchain_community.embeddings.fastembed import FastEmbedEmbeddings
 
     chunks = _note_chunks()
     if not chunks:
@@ -75,7 +80,8 @@ def _get_retriever():
         if key in _retriever_cache:
             return _retriever_cache[key]
         manifest_path = index_dir / "manifest.json"
-        expected_manifest = {"embedding_model": settings.embedding_model, "content_sha256": content_hash,
+        expected_manifest = {"embedding_model": settings.embedding_model, "embedding_runtime": "fastembed",
+                             "content_sha256": content_hash,
                              "chunk_count": len(chunks)}
         index_files_exist = (index_dir / "index.faiss").is_file() and (index_dir / "index.pkl").is_file()
         valid_index = False
@@ -85,12 +91,7 @@ def _get_retriever():
             except (OSError, json.JSONDecodeError):
                 valid_index = False
 
-        embeddings = HuggingFaceEmbeddings(
-            model_name=settings.embedding_model,
-            cache_folder=str(model_cache),
-            model_kwargs={"trust_remote_code": False},
-            encode_kwargs={"normalize_embeddings": True},
-        )
+        embeddings = FastEmbedEmbeddings(model_name=settings.embedding_model, cache_dir=str(model_cache))
         if valid_index:
             # This is a local app-owned cache; the adjacent manifest must match the current
             # notes and model before LangChain is allowed to load its serialized metadata.
